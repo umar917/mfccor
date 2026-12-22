@@ -1,0 +1,980 @@
+
+:root{
+  --ink:#43271e;--muted:#795e50;--red:#bd4329;--red-dark:#96341f;
+  --cream:#fff8f1;--line:#ead4c1;--shadow:0 18px 48px rgba(67,39,26,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;color:var(--ink);background:var(--cream);font-family:Nunito,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.site-header{
+  height:82px;position:sticky;top:0;z-index:30;display:flex;align-items:center;
+  justify-content:space-between;gap:24px;padding:0 clamp(18px,5vw,78px);
+  background:rgba(255,250,245,.98);border-bottom:1px solid #ead8c8;
+}
+.brand,.footer-brand{display:flex;align-items:center;min-width:170px;text-decoration:none}
+.brand-fallback{display:none}
+.brand img,.footer-brand img{display:block;width:auto;height:48px;max-width:min(230px,30vw);object-fit:contain;object-position:left center}
+
+.header-docs-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:none;
+  min-height:46px;padding:0 21px;border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;background:var(--red);color:#fffaf5;text-decoration:none;
+  font-size:14px;font-weight:900;box-shadow:0 7px 18px rgba(189,67,41,.19);
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.header-docs-link:hover{transform:translateY(-2px);background:var(--red-dark);box-shadow:0 10px 22px rgba(189,67,41,.24)}
+.header-docs-link:focus-visible{outline:3px solid #bd7416;outline-offset:3px}
+.header-docs-link .cta-short{display:none}
+.header-docs-link .cta-arrow{font-size:20px;line-height:1}
+.nav{display:flex;align-items:center;gap:clamp(8px,2vw,28px)}
+.nav a{padding:10px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:900;transition:background .2s,color .2s}
+.nav a:hover,.nav a.active{background:var(--red);color:#fff}
+.menu-toggle{display:none;border:0;background:none;color:var(--red);font-size:27px}
+.scene{position:relative;isolation:isolate;scroll-margin-top:82px}
+.hero-scene{
+  min-height:690px;height:calc(100vh - 82px);max-height:850px;display:flex;
+  align-items:center;overflow:hidden;background:#d9e7ee;
+}
+.hero-landscape{position:absolute;inset:0;z-index:-2;background:url("assets/scene-1-nalchik-vivid.jpg") center 55%/cover no-repeat;filter:saturate(1.12)}
+.hero-scene:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,247,237,.08),rgba(255,247,237,.04) 52%,rgba(255,247,237,.28))}
+.hero-inner{position:relative;width:min(1380px,100%);height:100%;margin:0 auto;padding:28px clamp(24px,6vw,88px) 64px;display:flex;align-items:center;justify-content:flex-end}
+.stork{display:block;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(53,34,25,.16))}
+.stork-welcome-wrap{position:absolute;left:4%;bottom:0;height:92%;width:47%;pointer-events:none;transform-origin:56% 26%}
+.stork-welcome{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.hero-bubble{position:relative;z-index:2;width:min(540px,48%);margin-right:2%;margin-bottom:clamp(40px,9vh,96px);padding:clamp(22px,3.6vh,34px) clamp(26px,3vw,40px);border:1px solid rgba(255,255,255,.9);border-radius:44px 44px 44px 12px;background:rgba(255,248,239,.97);box-shadow:var(--shadow)}
+.hero-bubble:after{content:"";position:absolute;left:-11px;bottom:38px;width:22px;height:22px;background:#fff8ef;border-left:1px solid #fff;border-bottom:1px solid #fff;transform:rotate(45deg);border-bottom-left-radius:5px}
+.eyebrow{display:inline-block;color:var(--red);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.hero-bubble h1{margin:10px 0 12px;font-size:clamp(30px,min(3.1vw,5vh),44px);line-height:1.08;letter-spacing:-.03em;color:#42261d}
+.hero-bubble h1 em{font-style:normal;color:var(--red)}
+.hero-bubble p{margin:0;color:var(--muted);font-size:15px;line-height:1.48;font-weight:750}
+.scroll-link{display:inline-flex;align-items:center;gap:14px;margin-top:20px;padding:12px 19px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 7px 18px rgba(189,67,41,.2);transition:transform .2s}
+.scroll-link:hover{transform:translateY(-3px)}
+.scroll-link span{font-size:20px}
+.round-down{position:absolute;z-index:5;bottom:16px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fffaf4;color:var(--red);font-size:28px;font-weight:900;text-decoration:none;box-shadow:0 7px 20px rgba(64,39,25,.2)}
+.round-down:hover{transform:translate(-50%,3px)}
+.about-scene{
+  min-height:760px;height:calc(100vh - 82px);max-height:850px;padding:28px 18px 62px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:url("assets/scene-2-garden-vivid.jpg") center 52%/cover no-repeat;
+}
+.about-scene:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(255,248,241,.015),rgba(255,247,237,.035) 70%,rgba(255,244,231,.055))}
+.about-scene:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg,rgba(255,248,241,0),rgba(255,248,241,.34));pointer-events:none}
+.about-composition{position:relative;margin:0 auto;display:flex;justify-content:center}
+/* О проекте: используется целый PNG аиста с полностью видимыми лапами.
+   Текст находится в отдельном HTML-пузыре, поэтому не обрезается изображением. */
+.about-scene{--sh:min(74vh,640px);--sw:calc(var(--sh)*2/3);--bw:min(470px,42vw)}
+.stork-info-wrap{position:relative;flex:0 0 var(--sw);height:var(--sh);width:var(--sw);margin-right:calc(var(--bw) - var(--sw)*.30 + 12px)}
+.stork-info{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 18px rgba(59,37,26,.16))}
+.info-bubble{position:absolute;left:calc(var(--sw)*.68 + 12px);top:16%;width:var(--bw);padding:22px 26px 24px;border:2px solid #d8a672;border-radius:34px;background:#fff8ef;box-shadow:var(--shadow);overflow-wrap:break-word}
+.info-bubble:before{content:"";position:absolute;left:-12px;top:70px;width:22px;height:22px;background:#fff8ef;border-left:2px solid #d8a672;border-bottom:2px solid #d8a672;transform:rotate(45deg);border-bottom-left-radius:5px}
+.info-bubble .eyebrow{font-size:11px;margin-bottom:6px}
+.info-bubble h2{margin:0 0 8px;color:#a33b25;font-size:clamp(20px,1.9vw,26px);line-height:1.12;white-space:normal;letter-spacing:-.02em}
+.info-bubble p{margin:0;color:#43271e;font-size:clamp(14px,1.15vw,16px);line-height:1.45;font-weight:700}
+.topics-scene{min-height:880px;padding:48px 18px 50px;overflow:hidden;background:#e9e4dc}
+.topics-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,248,239,.015),rgba(255,248,239,.035) 48%,rgba(255,248,239,.055)),url("assets/scene-3-golden-garden.jpg") center 58%/cover no-repeat}
+.topics-scene:after{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:46px;background:linear-gradient(180deg,rgba(255,248,241,.38),transparent);pointer-events:none}
+.topics-heading{position:relative;z-index:2;text-align:center;margin:0 auto 8px;max-width:760px}
+.topics-heading h2{font-size:clamp(28px,3.1vw,42px);line-height:1.08;letter-spacing:-.035em;margin:7px 0;color:#482b20}
+.topics-heading p{font-size:14px;color:#715345;font-weight:700;margin:0}
+.swaddle-stage{position:relative;width:min(520px,90vw);height:auto;aspect-ratio:1024 / 1536;margin:12px auto 0;line-height:0}
+.stork-swaddles{display:block;width:100%;height:100%;object-fit:contain;opacity:1;filter:drop-shadow(0 12px 16px rgba(50,34,26,.13))}
+.swaddle-hit{position:absolute;z-index:4;display:block;border-radius:34px;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.swaddle-hit:hover,.swaddle-hit:focus-visible{transform:translateY(-4px) scale(1.02);background:rgba(255,255,255,.08);box-shadow:0 0 0 2px rgba(255,255,255,.88),0 0 22px rgba(255,243,210,.95),inset 0 0 14px rgba(255,255,255,.22);outline:none}
+/* Clickable areas are aligned to the eight actual fabric bundles in the illustration. */
+.hit-1{left:9.5%;top:31.2%;width:35.5%;height:9.2%}
+.hit-2{left:8.5%;top:40.2%;width:36.5%;height:8.5%}
+.hit-3{left:8.5%;top:48.6%;width:36.5%;height:7.8%}
+.hit-4{left:8%;top:56.6%;width:37.5%;height:9.2%}
+.hit-5{left:55.5%;top:31.2%;width:36%;height:9.2%}
+.hit-6{left:55.5%;top:40.2%;width:36.5%;height:8.5%}
+.hit-7{left:55.5%;top:48.6%;width:36.5%;height:7.8%}
+.hit-8{left:55.5%;top:56.6%;width:36.5%;height:9.2%}
+.mobile-swaddles{display:none}
+footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px clamp(18px,5vw,78px);background:#fffaf5;border-top:1px solid #ead8c8}
+footer p{max-width:560px;color:#806d61;font-size:12px;line-height:1.5;margin:0}
+footer a:last-child{color:var(--red);font-size:13px;font-weight:900;text-decoration:none;white-space:nowrap}
+/* Detail pages */
+.detail{max-width:900px;margin:64px auto;padding:clamp(24px,5vw,56px);background:#fffaf4;border:1px solid #ead4c1;border-radius:30px;box-shadow:var(--shadow)}
+.detail h1{font-size:clamp(30px,5vw,48px);line-height:1.1}
+.detail p{line-height:1.7;color:#765849}
+.back{display:inline-block;margin-top:20px;color:var(--red);font-weight:900;text-decoration:none}
+.placeholder{padding:22px;border-radius:18px;background:#f6e8d9;color:#765849}
+.reveal{opacity:0;transition:opacity .6s ease}
+.reveal.is-visible{opacity:1}
+@media(max-width:980px){
+  .site-header{padding:0 22px}.brand img,.footer-brand img{height:44px;max-width:190px}
+  .stork-welcome{left:2%;height:84%;width:44%}
+  .hero-bubble{width:52%;margin-right:0;padding:24px 26px}
+  .about-scene{--bw:min(340px,44vw)}
+}
+@media(max-width:720px){
+  html{scroll-padding-top:70px}
+  .site-header{height:70px;padding:0 16px;gap:10px}
+  .brand{min-width:0;flex:0 1 auto}.brand img{height:39px;max-width:150px}
+  .header-docs-link{min-height:40px;padding:0 13px;gap:7px;font-size:12px;white-space:nowrap}
+  .header-docs-link .cta-full{display:none}.header-docs-link .cta-short{display:inline}
+  .hero-scene{height:780px;min-height:780px;max-height:none;align-items:flex-start}
+  .hero-inner{height:780px;padding:16px 14px;align-items:flex-start;justify-content:center}
+  .hero-bubble{width:100%;margin:0;padding:19px 22px 18px;border-radius:30px 30px 30px 10px}
+  .hero-bubble h1{font-size:clamp(29px,7.6vw,39px);line-height:1.05;margin:8px 0}
+  .hero-bubble p{font-size:13px}
+  .hero-bubble .eyebrow{font-size:9px}
+  .hero-bubble:after{left:26px;bottom:-12px;width:22px;height:22px;transform:rotate(-45deg)}
+  .stork-welcome{height:55%;width:auto;max-width:88%;left:50%;bottom:0;transform:translateX(-50%);object-position:center bottom}
+  .about-scene{height:auto;min-height:0;max-height:none;padding:20px 8px 58px;background-position:center 48%}
+  .about-scene{--sw:54vw;--sh:calc(var(--sw)*3/2);--bw:calc(100vw - var(--sw)*.66 - 28px)}
+  .about-composition{width:100%;justify-content:flex-start}
+  .stork-info-wrap{margin-right:0;margin-left:2px}
+  .info-bubble{left:calc(var(--sw)*.66 + 8px);top:6%;padding:13px 15px 15px;border-radius:24px}
+  .info-bubble:before{top:30px}
+  .info-bubble .eyebrow{display:none}
+  .info-bubble h2{font-size:19px;margin-bottom:6px}
+  .info-bubble p{font-size:13.5px;line-height:1.4}
+  .topics-scene{min-height:0;padding:30px 10px 42px}.topics-scene:before{background-position:center 62%}
+  .topics-heading h2{font-size:27px}.topics-heading p{font-size:12px}
+  .swaddle-stage{width:min(490px,96vw);margin-top:12px}
+  footer{flex-direction:column;align-items:flex-start;gap:12px;padding:22px 18px}
+  .footer-brand img{height:40px;max-width:165px}
+  .detail{margin:24px 12px;padding:24px;border-radius:22px}
+}
+@media(max-width:390px){
+  .site-header{padding:0 10px;gap:7px}.brand img{max-width:132px;height:36px}
+  .header-docs-link{min-height:38px;padding:0 10px;font-size:11px;gap:5px}
+  .hero-scene,.hero-inner{height:740px;min-height:740px}
+  .stork-welcome{height:51%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.reveal{opacity:1}}
+
+/* Переход к подробной инструкции о первых документах ребёнка */
+.baby-docs-promo{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:26px;width:min(900px,calc(100% - 28px));margin:34px auto 0;padding:25px 30px;background:rgba(255,250,244,.96);border:1px solid #d9bda4;border-radius:22px;box-shadow:0 12px 32px rgba(55,35,25,.12);text-align:left}
+.baby-docs-copy{max-width:560px}
+.baby-docs-copy .eyebrow{display:block;margin-bottom:5px;color:#a45a36;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.baby-docs-copy h3{margin:0 0 7px;color:#482b20;font-size:clamp(20px,2.4vw,27px);line-height:1.15}
+.baby-docs-copy p{margin:0;color:#715345;font-size:14px;line-height:1.5}
+.baby-docs-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex:none;min-height:48px;padding:12px 20px;border-radius:999px;background:#a33b25;color:#fffaf5;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 6px 16px rgba(113,52,34,.18);transition:transform .2s ease,background .2s ease}
+.baby-docs-button:hover{transform:translateY(-2px);background:#842e1d}
+.baby-docs-button span{font-size:20px;line-height:1}
+@media(max-width:720px){.baby-docs-promo{width:min(490px,96vw);margin-top:24px;padding:20px 18px;flex-direction:column;align-items:stretch;gap:16px;border-radius:18px}.baby-docs-button{width:100%}}
+
+/* Живой аист: смена реплик, разные позы и мягкое появление на каждом скролле. */
+.speech-text,.speech-title{transition:opacity .22s ease,transform .22s ease}
+.speech-text.is-changing,.speech-title.is-changing{opacity:0;transform:translateY(5px)}
+.hero-bubble .speech-text{min-height:3.1em}
+.stork-welcome,.stork-info,.stork-swaddles{transform-origin:50% 88%;will-change:transform,opacity}
+.hero-scene.is-active .stork-welcome{animation:stork-arrive .85s cubic-bezier(.2,.8,.2,1) both,stork-greet 3.8s ease-in-out .9s infinite}
+.about-scene .stork-info-wrap{opacity:0;transform:translateX(-54px) scale(.96);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.about-scene.is-active .stork-info-wrap{opacity:1;transform:translateX(0) scale(1)}
+.about-scene.is-active .stork-info{animation:stork-present 3.6s ease-in-out .8s infinite}
+.info-bubble{transition:opacity .55s ease,transform .65s ease}
+.about-scene:not(.is-active) .info-bubble{opacity:0;transform:translate(24px,10px)}
+.topics-companion{position:relative;z-index:3;width:min(560px,92vw);margin:16px auto -4px;display:flex;justify-content:flex-end;pointer-events:none}
+.topics-bubble{position:relative;width:min(440px,100%);padding:17px 23px 18px;border:2px solid #d8a672;border-radius:28px 28px 10px 28px;background:#fff8ef;box-shadow:0 12px 30px rgba(67,39,26,.14);text-align:left}
+.topics-bubble:after{content:"";position:absolute;right:34px;bottom:-11px;width:20px;height:20px;background:#fff8ef;border-right:2px solid #d8a672;border-bottom:2px solid #d8a672;transform:rotate(45deg)}
+.topics-bubble h3{margin:4px 0 5px;color:#a33b25;font-size:21px;line-height:1.15}
+.topics-bubble p{margin:0;color:#43271e;font-size:14px;font-weight:750;line-height:1.45;min-height:2.8em}
+.topics-scene .swaddle-stage{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+.topics-scene.is-active .swaddle-stage{opacity:1;transform:translateY(0) scale(1)}
+.topics-scene.is-active .stork-swaddles{animation:stork-present 4s ease-in-out .9s infinite}
+.topics-bubble{opacity:0;transform:translateY(14px);transition:opacity .65s ease .18s,transform .65s ease .18s}
+.topics-scene.is-active .topics-bubble{opacity:1;transform:translateY(0)}
+@keyframes stork-arrive{0%{opacity:0;transform:translate(-42px,34px) scale(.94)}70%{opacity:1;transform:translate(5px,-4px) scale(1.015)}100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes stork-greet{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -5px;rotate:-1deg}55%{translate:0 1px;rotate:.5deg}75%{translate:0 -3px;rotate:0deg}}
+@keyframes stork-present{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -6px;rotate:-.6deg}65%{translate:0 1px;rotate:.5deg}}
+@media(max-width:720px){.topics-companion{width:min(490px,96vw);margin:12px auto 0}.topics-bubble{padding:14px 17px;border-radius:22px 22px 8px 22px}.topics-bubble h3{font-size:18px}.topics-bubble p{font-size:13px}.about-scene .stork-info-wrap{transform:translateY(20px) scale(.97)}.about-scene.is-active .stork-info-wrap{transform:translateY(0) scale(1)}.info-bubble{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-scene.is-active .stork-welcome,.about-scene.is-active .stork-info,.topics-scene.is-active .stork-swaddles{animation:none!important}.about-scene .stork-info-wrap,.topics-scene .swaddle-stage,.topics-bubble,.info-bubble{transition:none!important;opacity:1!important;transform:none!important}}
+/* Реплики второго скролла располагаются внутри пустого облачка, уже нарисованного на PNG. */
+.info-bubble.speech-card{left:56%;top:17%;width:40%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.info-bubble.speech-card:before{display:none}
+.info-bubble.speech-card .eyebrow{font-size:clamp(7px,.7vw,10px);letter-spacing:.04em;margin-bottom:3px}
+.info-bubble.speech-card h2{font-size:clamp(11px,1.05vw,15px);line-height:1.05;margin:0 0 4px;color:#a33b25}
+.info-bubble.speech-card p{font-size:clamp(9px,.85vw,12px);line-height:1.2;color:#43271e}
+@media(max-width:720px){.info-bubble.speech-card{left:56%;top:17%;width:40%;padding:0}.info-bubble.speech-card .eyebrow{font-size:7px}.info-bubble.speech-card h2{font-size:11px;margin-bottom:3px}.info-bubble.speech-card p{font-size:9px;line-height:1.15}}
+@keyframes stork-arrive{0%{opacity:0;translate:-42px 34px;scale:.94}70%{opacity:1;translate:5px -4px;scale:1.015}100%{opacity:1;translate:0 0;scale:1}}
+
+/* Исправления второго скролла: полная фигура аиста и хорошо читаемое облачко. */
+.about-scene{--sh:min(68vh,590px);--sw:calc(var(--sh)*.637);--bw:min(440px,40vw)}
+.stork-info-wrap{height:var(--sh);width:var(--sw);flex-basis:var(--sw);margin-right:calc(var(--bw) - var(--sw)*.22 + 18px)}
+.stork-info{width:100%;height:calc(100% - 18px);margin:0 auto 18px;object-fit:contain;object-position:center bottom}
+.info-bubble.speech-card{left:56%;top:9%;width:43%;min-height:23%;display:flex;flex-direction:column;justify-content:center;padding:12px 13px 13px;border:2px solid #d8a672;border-radius:28px 28px 28px 9px;background:rgba(255,248,239,.98);box-shadow:0 8px 22px rgba(67,39,26,.14)}
+.info-bubble.speech-card:before{display:block;left:-9px;top:44%;width:16px;height:16px;background:#fff8ef;border-left:2px solid #d8a672;border-bottom:2px solid #d8a672}
+.info-bubble.speech-card .eyebrow{display:block;font-size:9px;letter-spacing:.06em;margin-bottom:5px}
+.info-bubble.speech-card h2{font-size:clamp(13px,1.25vw,17px);line-height:1.12;margin:0 0 6px}
+.info-bubble.speech-card p{font-size:clamp(11px,1vw,14px);line-height:1.3}
+.about-scene.is-active .stork-info{animation:stork-talk-body 3.2s ease-in-out .7s infinite}
+.about-scene.is-active .info-bubble.speech-card{animation:bubble-arrive .65s ease .2s both}
+@keyframes stork-talk-body{0%,100%{translate:0 0;rotate:0deg}18%{translate:0 -4px;rotate:-.35deg}36%{translate:0 0;rotate:.25deg}58%{translate:0 -3px;rotate:0deg}78%{translate:0 1px;rotate:-.2deg}}
+@keyframes bubble-arrive{from{opacity:0;translate:18px 8px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:720px){
+ .about-scene{padding:22px 12px 48px;overflow:visible}
+ .about-composition{width:100%;display:flex;justify-content:center}
+ .stork-info-wrap{height:auto;width:100%;flex:0 1 auto;margin:0;display:flex;flex-direction:column;align-items:center}
+ .stork-info{width:min(72vw,310px);height:auto;max-height:none;margin:0;object-fit:contain}
+ .info-bubble.speech-card{position:relative;left:auto;top:auto;width:min(94vw,440px);min-height:0;margin:-10px auto 0;padding:15px 18px 16px;border-radius:24px}
+ .info-bubble.speech-card:before{left:50%;top:-9px;transform:rotate(135deg)}
+ .info-bubble.speech-card .eyebrow{font-size:9px}
+ .info-bubble.speech-card h2{font-size:18px;margin-bottom:6px}
+ .info-bubble.speech-card p{font-size:14px;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){.about-scene.is-active .stork-info,.about-scene.is-active .info-bubble.speech-card{animation:none!important}}
+
+/* Короткие выразительные жесты в момент каждой новой реплики. */
+.hero-scene.has-speaking .stork-welcome,.about-scene.has-speaking .stork-info,.topics-scene.has-speaking .stork-swaddles{animation:character-speaking .95s ease-in-out both}
+.hero-scene .stork-welcome.is-speaking{filter:drop-shadow(0 16px 22px rgba(53,34,25,.22))}
+@keyframes character-speaking{0%{translate:0 0;rotate:0deg}22%{translate:0 -7px;rotate:-.7deg}48%{translate:0 0;rotate:.45deg}72%{translate:0 -3px;rotate:0deg}100%{translate:0 0;rotate:0deg}}
+.topics-scene.has-speaking .topics-bubble{box-shadow:0 15px 34px rgba(67,39,26,.2)}
+@media(prefers-reduced-motion:reduce){.hero-scene.has-speaking .stork-welcome,.about-scene.has-speaking .stork-info,.topics-scene.has-speaking .stork-swaddles{animation:none!important}}
+
+
+/* Верхняя панель: три быстрых маршрута по порталу. */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:nowrap}
+.header-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 17px;border:1px solid #d8b69d;border-radius:999px;background:#fff8ef;color:#873722;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 5px 14px rgba(80,48,31,.07);transition:transform .2s,background .2s,color .2s}
+.header-action:hover{transform:translateY(-2px);background:#f6e8da}
+.header-action-primary{background:var(--red);border-color:var(--red);color:#fffaf5;box-shadow:0 7px 18px rgba(189,67,41,.19)}
+.header-action-primary:hover{background:var(--red-dark);color:#fff}
+.hero-bubble .speech-text{font-size:clamp(15px,1.25vw,17px);font-weight:850;color:#684537;line-height:1.5;min-height:3.1em}
+.hero-scene.is-active .hero-bubble{animation:bubble-arrive .7s ease .25s both}
+.hero-scene.has-speaking .hero-bubble{box-shadow:0 18px 42px rgba(67,39,26,.2)}
+/* Новый полный рост аиста на втором экране: масштабируем по высоте, не обрезая ступни. */
+.about-scene{overflow:hidden}
+.about-scene .stork-info-wrap{height:min(70vh,620px);width:min(39vw,440px);flex:0 0 min(39vw,440px);margin-right:clamp(90px,13vw,205px)}
+.about-scene .stork-info{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0}
+.about-scene .info-bubble.speech-card{left:66%;top:12%;width:min(390px,39vw);min-height:0;padding:19px 22px 20px;border:2px solid #d8a672;border-radius:30px 30px 30px 10px;background:#fff8ef;box-shadow:0 12px 30px rgba(67,39,26,.16)}
+.about-scene .info-bubble.speech-card:before{display:block;left:-11px;top:44%;width:18px;height:18px;background:#fff8ef}
+.about-scene .info-bubble.speech-card .eyebrow{font-size:10px;letter-spacing:.07em;margin-bottom:6px}
+.about-scene .info-bubble.speech-card h2{font-size:clamp(16px,1.6vw,22px);line-height:1.14;margin:0 0 7px}
+.about-scene .info-bubble.speech-card p{font-size:clamp(13px,1.1vw,15px);line-height:1.42}
+.about-scene.is-active .stork-info{animation:stork-greet 3.8s ease-in-out .9s infinite}
+@media(max-width:980px){
+ .header-actions{gap:7px}.header-action{padding:0 12px;font-size:12px}
+ .about-scene .stork-info-wrap{width:38vw;flex-basis:38vw;margin-right:13vw}
+ .about-scene .info-bubble.speech-card{left:65%;width:42vw;padding:15px 16px}
+}
+@media(max-width:720px){
+ .site-header{height:auto;min-height:70px;padding:8px 10px;align-items:center;gap:8px}
+ .header-actions{gap:5px;flex:1;justify-content:flex-end}
+ .header-action{min-height:36px;padding:0 8px;font-size:10px;white-space:normal;text-align:center;line-height:1.05;max-width:31%}
+ .header-action-primary{max-width:36%}
+ .about-scene{height:auto;min-height:760px;max-height:none;padding:26px 12px 64px;overflow:visible}
+ .about-scene .about-composition{width:100%}
+ .about-scene .stork-info-wrap{height:auto;width:100%;flex:0 1 auto;margin:0;display:flex;flex-direction:column;align-items:center}
+ .about-scene .stork-info{width:min(76vw,340px);height:auto;max-height:none;object-fit:contain;object-position:center bottom}
+ .about-scene .info-bubble.speech-card{position:relative;left:auto;top:auto;width:min(94vw,440px);margin:-2px auto 0;padding:16px 18px 17px;border-radius:24px}
+ .about-scene .info-bubble.speech-card:before{left:50%;top:-9px;transform:rotate(135deg)}
+ .about-scene .info-bubble.speech-card h2{font-size:18px}
+ .about-scene .info-bubble.speech-card p{font-size:14px}
+}
+@media(max-width:390px){
+ .header-actions{gap:4px}.header-action{font-size:9px;padding:0 6px;min-height:34px}
+ .brand img{max-width:108px}
+}
+
+
+/* Единый стиль трёх кнопок шапки: один терракотовый фон, белый текст и одинаковая высота. */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:nowrap}
+.header-actions .header-action,
+.header-actions .header-action-primary{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;padding:0 20px;
+  border:1px solid var(--red);border-radius:999px;
+  background:var(--red);color:#fffaf5;
+  font-size:13px;font-weight:900;line-height:1.15;text-align:center;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 7px 18px rgba(189,67,41,.19);
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.header-actions .header-action:hover,
+.header-actions .header-action-primary:hover{
+  transform:translateY(-2px);background:var(--red-dark);color:#fff;
+  box-shadow:0 10px 22px rgba(189,67,41,.24)
+}
+.header-actions .header-action:focus-visible{
+  outline:3px solid #bd7416;outline-offset:3px
+}
+/* Приветственный жест: аист слегка подаётся вперёд и приподнимается на реплике. */
+.hero-scene.is-active .stork-welcome{animation:stork-arrive .85s cubic-bezier(.2,.8,.2,1) both,stork-welcome-gesture 4.2s ease-in-out .9s infinite}
+.hero-scene.has-speaking .stork-welcome{animation:stork-speaking-gesture 1.05s ease-in-out both}
+.hero-scene.has-speaking .hero-bubble{animation:speech-bubble-emphasis .7s ease both}
+.hero-bubble .speech-text{transition:opacity .24s ease,transform .24s ease}
+@keyframes stork-welcome-gesture{
+  0%,100%{translate:0 0;rotate:0deg}
+  18%{translate:0 -7px;rotate:-.6deg}
+  38%{translate:2px 0;rotate:.4deg}
+  62%{translate:0 -3px;rotate:0deg}
+}
+@keyframes stork-speaking-gesture{
+  0%{translate:0 0;rotate:0deg}
+  24%{translate:0 -8px;rotate:-.8deg}
+  50%{translate:0 0;rotate:.5deg}
+  76%{translate:0 -3px;rotate:0deg}
+  100%{translate:0 0;rotate:0deg}
+}
+@keyframes speech-bubble-emphasis{
+  0%,100%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-3px) scale(1.012)}
+}
+@media(max-width:980px){
+  .header-actions{gap:7px}
+  .header-actions .header-action,.header-actions .header-action-primary{padding:0 13px;font-size:12px}
+}
+@media(max-width:720px){
+  .header-actions{gap:5px;flex:1;justify-content:flex-end}
+  .header-actions .header-action,.header-actions .header-action-primary{
+    min-height:36px;padding:0 8px;font-size:10px;white-space:normal;
+    max-width:32%;border-radius:999px
+  }
+  .header-actions .header-action-primary{max-width:37%}
+}
+@media(max-width:390px){
+  .header-actions{gap:4px}
+  .header-actions .header-action,.header-actions .header-action-primary{min-height:34px;padding:0 6px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-scene.is-active .stork-welcome,.hero-scene.has-speaking .stork-welcome,.hero-scene.has-speaking .hero-bubble{animation:none!important}
+}
+
+
+/* ===== Responsive refinement v5: landing page ===== */
+:root{scroll-padding-top:82px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img{height:auto}
+button,a{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid #bd7416;outline-offset:3px}
+.hero-scene,.about-scene,.topics-scene{scroll-margin-top:82px}
+.hero-inner{width:min(1500px,100%);padding-inline:clamp(22px,5vw,82px)}
+.hero-bubble{max-width:560px}
+.topics-heading{width:min(900px,calc(100% - 32px));margin-inline:auto}
+.swaddle-stage{max-width:min(100%,1080px)}
+.swaddle-stage img{display:block;width:100%;height:auto}
+.services-block{width:min(1320px,calc(100% - 64px));margin-inline:auto}
+.svc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc-tile{min-width:0}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px 22px}
+@media(min-width:1440px){
+ .hero-inner{padding-inline:90px}
+ .stork-welcome{left:6%;height:94%;width:45%}
+ .hero-bubble{width:min(560px,43%);margin-right:4%}
+ .about-scene .stork-info-wrap{width:min(440px,32vw);flex-basis:min(440px,32vw)}
+ .topics-scene{padding-top:64px}
+ .swaddle-stage{width:min(900px,70vw)}
+}
+@media(max-width:1100px){
+ .site-header{padding-inline:24px}
+ .brand{min-width:0}
+ .brand img{max-width:190px}
+ .header-actions{gap:7px}
+ .header-actions .header-action,.header-actions .header-action-primary{padding-inline:13px;font-size:12px}
+ .hero-bubble{width:49%;margin-right:0}
+ .stork-welcome{left:1%;width:48%;height:86%}
+ .svc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ :root{scroll-padding-top:70px}
+ .site-header{min-height:70px;height:auto;padding:8px 10px;gap:7px}
+ .brand{min-width:0;flex:0 1 25%}
+ .brand img{width:100%;height:auto;max-height:38px;max-width:125px}
+ .header-actions{flex:1;min-width:0;gap:5px}
+ .header-actions .header-action,.header-actions .header-action-primary{
+   min-width:0;max-width:none;flex:1 1 0;min-height:38px;padding:5px 5px;
+   font-size:clamp(9px,2.4vw,11px);line-height:1.05;white-space:normal;
+ }
+ .hero-scene{height:auto;min-height:790px;max-height:none;align-items:flex-start}
+ .hero-inner{height:auto;min-height:790px;padding:18px 14px 36px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+ .hero-bubble{order:0;width:100%;max-width:560px;margin:0 auto;padding:20px 21px 19px;border-radius:26px 26px 26px 10px}
+ .hero-bubble h1{font-size:clamp(30px,8vw,42px)}
+ .hero-bubble p{font-size:14px;line-height:1.45}
+ .hero-bubble .speech-text{min-height:0}
+ .hero-bubble .scroll-link{margin-top:15px;min-height:44px}
+ .hero-bubble:after{left:26px;bottom:-10px;top:auto}
+ .stork-welcome{position:relative;order:1;left:auto;bottom:auto;width:min(78vw,360px);height:auto;max-height:440px;margin:-2px auto 0;object-fit:contain;object-position:center bottom}
+ .round-down{bottom:10px;width:38px;height:38px}
+ .about-scene{height:auto;min-height:0;max-height:none;padding:32px 12px 64px}
+ .about-scene .stork-info-wrap{width:100%;max-width:440px}
+ .about-scene .stork-info{width:min(76vw,330px);max-height:430px}
+ .about-scene .info-bubble.speech-card{width:min(94%,440px);margin:0 auto;padding:16px 18px}
+ .topics-scene{min-height:0;padding:36px 12px 42px;overflow:hidden}
+ .topics-heading{width:100%;padding-inline:8px}
+ .topics-heading h2{font-size:clamp(25px,7vw,34px);line-height:1.12}
+ .topics-heading p{font-size:14px;line-height:1.45}
+ .topics-companion{width:100%;max-width:500px;margin:16px auto 8px}
+ .topics-bubble{width:100%;padding:15px 17px}
+ .topics-bubble h3{font-size:19px}
+ .topics-bubble p{font-size:14px;min-height:0}
+ .swaddle-stage{width:min(100%,560px);margin-inline:auto}
+ .swaddle-stage img{width:100%;height:auto}
+ .mobile-swaddles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px auto 0;width:min(100%,560px)}
+ .mobile-swaddles a{display:flex;align-items:center;min-height:56px;padding:11px 12px;border:1px solid #e6cbb4;border-radius:15px;background:#fff8ef;color:#733c2a;text-decoration:none;font-size:13px;font-weight:850;line-height:1.25;box-shadow:0 4px 12px rgba(67,39,26,.06)}
+ .mobile-swaddles a:active{transform:scale(.985);background:#f8eadd}
+ .services-block{width:calc(100% - 28px);margin:28px auto}
+ .services-block h2{font-size:clamp(23px,6vw,30px)}
+ .svc-tiles{grid-template-columns:1fr;gap:10px}
+ .svc-tile{padding:17px;border-radius:17px}
+ .svc-help{padding:20px 17px;border-radius:19px}
+ .svc-actions{display:grid;grid-template-columns:1fr;gap:9px}
+ .svc-btn{width:100%;min-height:46px;justify-content:center;text-align:center}
+ footer#footer{padding:28px 18px 24px}
+ .footer-contacts{display:grid;grid-template-columns:1fr;gap:12px}
+ .footer-links{gap:10px 16px}
+}
+@media(max-width:390px){
+ .site-header{padding-inline:8px}
+ .brand{flex-basis:22%}
+ .brand img{max-width:105px;max-height:34px}
+ .header-actions{gap:4px}
+ .header-actions .header-action,.header-actions .header-action-primary{font-size:9px;padding-inline:3px;min-height:36px}
+ .hero-inner{min-height:760px}
+ .hero-scene{min-height:760px}
+ .mobile-swaddles{grid-template-columns:1fr}
+ .mobile-swaddles a{min-height:48px}
+}
+@media(hover:none){
+ .header-actions .header-action:hover,.header-actions .header-action-primary:hover{transform:none}
+ .svc-tile:hover{transform:none}
+}
+
+
+/* Исправление адаптации: сохраняем исходную иллюстрацию с аистом и пелёнками.
+   Текстовый резервный список не показываем — он не заменяет дизайн разделов. */
+.mobile-swaddles{display:none!important}
+
+
+/* ===== Stork conversation polish v6 ===== */
+/* Текст не мелькает: длинная пауза на чтение и мягкая смена реплик. */
+.speech-text,.speech-title{
+  transition:opacity .42s ease, transform .42s ease;
+}
+.speech-text.is-changing,.speech-title.is-changing{
+  opacity:0;transform:translateY(7px);
+}
+.hero-bubble .speech-text{min-height:3.1em}
+.info-bubble.speech-card,.topics-bubble{will-change:box-shadow}
+.hero-scene.has-speaking .hero-bubble,
+.about-scene.has-speaking .info-bubble.speech-card,
+.topics-scene.has-speaking .topics-bubble{
+  animation:speech-bubble-soft .95s ease both;
+}
+@keyframes speech-bubble-soft{
+  0%{box-shadow:0 10px 24px rgba(67,39,26,.10);translate:0 0}
+  45%{box-shadow:0 16px 34px rgba(67,39,26,.18);translate:0 -3px}
+  100%{box-shadow:0 10px 24px rgba(67,39,26,.10);translate:0 0}
+}
+/* Разные спокойные жесты, чтобы три сцены не двигались одинаково. */
+.hero-scene.is-active .stork-welcome.is-speaking{
+  animation:welcome-speech-gesture 1.75s cubic-bezier(.35,.05,.25,1) both!important;
+}
+.about-scene.is-active .stork-info.is-speaking{
+  animation:about-speech-gesture 1.8s cubic-bezier(.35,.05,.25,1) both!important;
+}
+.topics-scene.is-active .stork-swaddles.is-speaking{
+  animation:topics-speech-gesture 1.7s cubic-bezier(.35,.05,.25,1) both!important;
+}
+@keyframes welcome-speech-gesture{
+  0%{translate:0 0;rotate:0deg}
+  18%{translate:0 -4px;rotate:-.7deg}
+  38%{translate:1px 0;rotate:.45deg}
+  62%{translate:0 -2px;rotate:-.2deg}
+  82%{translate:0 0;rotate:.1deg}
+  100%{translate:0 0;rotate:0deg}
+}
+@keyframes about-speech-gesture{
+  0%{translate:0 0;rotate:0deg}
+  25%{translate:0 -5px;rotate:.35deg}
+  50%{translate:-1px 0;rotate:-.25deg}
+  76%{translate:0 -2px;rotate:0deg}
+  100%{translate:0 0;rotate:0deg}
+}
+@keyframes topics-speech-gesture{
+  0%{translate:0 0;rotate:0deg}
+  24%{translate:0 -4px;rotate:-.25deg}
+  52%{translate:0 0;rotate:.2deg}
+  76%{translate:0 -2px;rotate:0deg}
+  100%{translate:0 0;rotate:0deg}
+}
+@media(prefers-reduced-motion:reduce){
+  .speech-text,.speech-title{transition:none!important}
+  .hero-scene.has-speaking .hero-bubble,
+  .about-scene.has-speaking .info-bubble.speech-card,
+  .topics-scene.has-speaking .topics-bubble{animation:none!important}
+  .hero-scene.is-active .stork-welcome.is-speaking,
+  .about-scene.is-active .stork-info.is-speaking,
+  .topics-scene.is-active .stork-swaddles.is-speaking{animation:none!important}
+}
+
+
+/* Моргание аиста на третьей сцене: веки расположены поверх исходной иллюстрации. */
+.swaddle-stage .stork-blink{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+}
+.stork-blink i{
+  position:absolute; top:14.5%; width:9.1%; height:5.1%;
+  border-radius:50%;
+  background:linear-gradient(180deg,#f7eee7 0%,#f4e9df 78%,#e6d4c6 100%);
+  border-top:2px solid rgba(75,48,38,.85);
+  box-shadow:0 1px 2px rgba(70,43,33,.12);
+  transform:scaleY(0); transform-origin:center;
+  animation:stork-blink 6.4s infinite;
+}
+.stork-blink i:first-child{left:42.3%; animation-delay:1.1s}
+.stork-blink i:last-child{left:54.1%; animation-delay:1.1s}
+@keyframes stork-blink{
+  0%,43%,46%,100%{transform:scaleY(0)}
+  44%,45%{transform:scaleY(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stork-blink i{animation:none!important}
+}
+
+
+/* Первое приветствие: отдельные веки поверх исходной иллюстрации аиста. */
+.welcome-blink{position:absolute;inset:0;pointer-events:none}
+.welcome-blink i{
+  position:absolute;display:block;z-index:2;
+  background:linear-gradient(180deg,#fff9f3 0%,#f6ece4 78%,#e8d8ca 100%);
+  border-top:2px solid rgba(74,48,38,.9);
+  border-radius:50%;
+  transform:scaleY(0);transform-origin:center;
+  animation:welcome-eye-blink 6.8s infinite;
+}
+.welcome-blink i:first-child{
+  left:54.2%;top:13.9%;width:7.8%;height:6.0%;
+  animation-delay:.8s;
+}
+.welcome-blink i:last-child{
+  left:61.5%;top:13.7%;width:12.0%;height:6.4%;
+  animation-delay:.8s;
+}
+@keyframes welcome-eye-blink{
+  0%,39%,42%,76%,79%,100%{transform:scaleY(0)}
+  40%,41%,77%,78%{transform:scaleY(1)}
+}
+.hero-scene.has-speaking .stork-welcome-wrap{
+  animation:welcome-head-gesture 2.2s cubic-bezier(.35,.05,.25,1) both;
+}
+@keyframes welcome-head-gesture{
+  0%{translate:0 0;rotate:0deg}
+  24%{translate:0 -3px;rotate:-.45deg}
+  52%{translate:1px 0;rotate:.35deg}
+  78%{translate:0 -1px;rotate:-.15deg}
+  100%{translate:0 0;rotate:0deg}
+}
+.hero-scene.has-speaking .hero-bubble{
+  animation:welcome-bubble-breathe 2.4s ease-in-out both;
+}
+@keyframes welcome-bubble-breathe{
+  0%,100%{translate:0 0}
+  35%{translate:0 -3px}
+  68%{translate:0 -1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-blink i{animation:none!important}
+  .hero-scene.has-speaking .stork-welcome-wrap,
+  .hero-scene.has-speaking .hero-bubble{animation:none!important}
+}
+
+
+/* Финальные правила компоновки первого аиста после добавления слоя век. */
+@media(max-width:980px){
+  .stork-welcome-wrap{left:2%;height:84%;width:44%}
+}
+@media(max-width:720px){
+  .stork-welcome-wrap{
+    left:50%;bottom:0;height:55%;width:auto;aspect-ratio:1010/1536;
+    transform:translateX(-50%);
+  }
+  .stork-welcome{left:0;top:0;right:0;bottom:0;width:100%;height:100%;max-width:none;transform:none}
+}
+@media(max-width:390px){
+  .stork-welcome-wrap{height:51%}
+}
+.stork-welcome{animation:none!important;transform:none!important}
+.hero-scene.has-speaking .stork-welcome-wrap{animation:welcome-head-gesture 2.2s cubic-bezier(.35,.05,.25,1) both!important}
+.hero-scene.has-speaking .stork-welcome{animation:none!important}
+
+
+/* V12: заметная постоянная анимация первого аиста — не зависит от смены реплик. */
+.stork-welcome-wrap{
+  animation:stork-idle-sway 4.8s ease-in-out infinite!important;
+  will-change:translate,rotate;
+}
+@keyframes stork-idle-sway{
+  0%,100%{translate:0 0;rotate:0deg}
+  22%{translate:0 -5px;rotate:-.65deg}
+  50%{translate:1px -1px;rotate:.55deg}
+  76%{translate:0 -4px;rotate:-.3deg}
+}
+.hero-scene.has-speaking .stork-welcome-wrap{
+  animation:stork-speaking-sway 1.9s cubic-bezier(.35,.05,.25,1) both!important;
+}
+@keyframes stork-speaking-sway{
+  0%{translate:0 0;rotate:0deg}
+  18%{translate:0 -9px;rotate:-1.25deg}
+  38%{translate:2px -1px;rotate:.9deg}
+  62%{translate:0 -6px;rotate:-.55deg}
+  82%{translate:0 -1px;rotate:.25deg}
+  100%{translate:0 0;rotate:0deg}
+}
+.hero-bubble{animation:hero-bubble-idle 5.2s ease-in-out infinite}
+@keyframes hero-bubble-idle{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+.hero-scene.has-speaking .hero-bubble{
+  animation:hero-bubble-speaking 1.9s ease-in-out both!important;
+}
+@keyframes hero-bubble-speaking{
+  0%,100%{translate:0 0}
+  35%{translate:0 -5px}
+  68%{translate:0 -2px}
+}
+
+
+/* === FINAL STEP 1: coordinated motion across all three homepage scenes === */
+/* Hero mascot: always alive, with a larger gesture during each spoken phrase. */
+.stork-welcome-wrap{
+  animation:hero-stork-idle 5.2s ease-in-out infinite!important;
+  transform-origin:56% 27%;
+  will-change:translate,rotate;
+}
+@keyframes hero-stork-idle{
+  0%,100%{translate:0 0;rotate:0deg}
+  25%{translate:0 -6px;rotate:-.75deg}
+  50%{translate:1px -1px;rotate:.55deg}
+  75%{translate:0 -4px;rotate:-.3deg}
+}
+.hero-scene.has-speaking .stork-welcome-wrap{
+  animation:hero-stork-speaking 1.8s cubic-bezier(.3,.05,.25,1) both!important;
+}
+@keyframes hero-stork-speaking{
+  0%{translate:0 0;rotate:0deg}
+  20%{translate:0 -11px;rotate:-1.25deg}
+  42%{translate:2px -1px;rotate:.9deg}
+  68%{translate:0 -7px;rotate:-.55deg}
+  86%{translate:0 -1px;rotate:.2deg}
+  100%{translate:0 0;rotate:0deg}
+}
+/* The speech bubble has its own restrained breathing motion. */
+.hero-bubble{animation:hero-bubble-idle 5.2s ease-in-out infinite}
+@keyframes hero-bubble-idle{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.hero-scene.has-speaking .hero-bubble{animation:hero-bubble-say 1.7s ease-in-out both!important}
+@keyframes hero-bubble-say{0%,100%{translate:0 0}35%{translate:0 -6px}70%{translate:0 -2px}}
+
+/* Second scene: the full-body stork makes a welcoming presentation gesture. */
+.about-scene.is-active .stork-info-wrap{
+  animation:about-stork-idle 5.6s ease-in-out infinite;
+  will-change:translate,rotate;
+}
+@keyframes about-stork-idle{
+  0%,100%{translate:0 0;rotate:0deg}
+  30%{translate:0 -5px;rotate:.45deg}
+  65%{translate:0 -1px;rotate:-.35deg}
+}
+.about-scene.has-speaking .stork-info-wrap{
+  animation:about-stork-say 1.9s ease-in-out both!important;
+}
+@keyframes about-stork-say{
+  0%{translate:0 0;rotate:0deg}
+  25%{translate:0 -8px;rotate:.7deg}
+  52%{translate:-2px -1px;rotate:-.55deg}
+  78%{translate:0 -4px;rotate:.25deg}
+  100%{translate:0 0;rotate:0deg}
+}
+
+/* Third scene: gentle floating presentation; clickable pelenki remain attached to the stage. */
+.topics-scene.is-active .swaddle-stage{
+  animation:topics-stork-idle 5.8s ease-in-out infinite;
+  will-change:translate,rotate;
+}
+@keyframes topics-stork-idle{
+  0%,100%{translate:0 0;rotate:0deg}
+  32%{translate:0 -5px;rotate:-.35deg}
+  68%{translate:0 -1px;rotate:.3deg}
+}
+.topics-scene.has-speaking .swaddle-stage{
+  animation:topics-stork-say 1.8s ease-in-out both!important;
+}
+@keyframes topics-stork-say{
+  0%{translate:0 0;rotate:0deg}
+  22%{translate:0 -7px;rotate:-.45deg}
+  50%{translate:0 -1px;rotate:.35deg}
+  78%{translate:0 -4px;rotate:-.2deg}
+  100%{translate:0 0;rotate:0deg}
+}
+
+/* Keep motion available by default, but honor the visitor's reduced-motion preference. */
+@media(prefers-reduced-motion:reduce){
+  .stork-welcome-wrap,.hero-bubble,
+  .about-scene.is-active .stork-info-wrap,
+  .topics-scene.is-active .swaddle-stage{
+    animation:none!important;will-change:auto;
+  }
+}
+
+
+/* === Полная мимика приветственного аиста: раздельные слои головы и нижней челюсти === */
+.stork-welcome-wrap{
+  position:absolute;left:4%;bottom:0;height:92%;width:47%;
+  pointer-events:none;transform-origin:56% 27%;
+  animation:welcome-body-breath 5.4s ease-in-out infinite!important;
+}
+.stork-welcome-base,.stork-welcome-head{
+  position:absolute;inset:0;width:100%;height:100%;
+}
+.stork-welcome-base{object-fit:contain;object-position:center bottom}
+.stork-welcome-head{
+  transform-origin:67% 47%;
+  animation:welcome-head-idle 5.8s ease-in-out infinite;
+  will-change:transform;
+}
+.stork-welcome-head-image,.stork-welcome-jaw{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+}
+.stork-welcome-jaw{
+  transform-origin:66.8% 21.1%;
+  animation:welcome-jaw-idle 5.6s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes welcome-body-breath{
+  0%,100%{translate:0 0}
+  50%{translate:0 -4px}
+}
+@keyframes welcome-head-idle{
+  0%,100%{transform:rotate(0deg) translateY(0)}
+  30%{transform:rotate(-.9deg) translateY(-2px)}
+  62%{transform:rotate(.65deg) translateY(1px)}
+}
+@keyframes welcome-jaw-idle{
+  0%,100%{transform:rotate(7deg)}
+  50%{transform:rotate(12deg)}
+}
+.hero-scene.has-speaking .stork-welcome-head{
+  animation:welcome-head-speaking 2.4s ease-in-out infinite!important;
+}
+.hero-scene.has-speaking .stork-welcome-jaw{
+  animation:welcome-jaw-speaking .52s ease-in-out infinite alternate!important;
+}
+@keyframes welcome-head-speaking{
+  0%,100%{transform:rotate(0deg) translateY(0)}
+  22%{transform:rotate(-1.6deg) translateY(-3px)}
+  48%{transform:rotate(1.1deg) translateY(1px)}
+  72%{transform:rotate(-.7deg) translateY(-1px)}
+}
+@keyframes welcome-jaw-speaking{
+  from{transform:rotate(1deg)}
+  to{transform:rotate(24deg)}
+}
+/* Blink overlays follow the head and close briefly several times per minute. */
+.welcome-blink{position:absolute;inset:0;z-index:3;pointer-events:none}
+.welcome-blink i{
+  position:absolute;display:block;
+  background:linear-gradient(180deg,#fff8f1 0%,#f3e7dd 78%,#e1d0c3 100%);
+  border-top:2px solid rgba(75,48,38,.85);
+  border-radius:50%;
+  transform:scaleY(0);transform-origin:center;
+  animation:welcome-real-blink 5.7s infinite;
+}
+.welcome-blink i:first-child{left:54.2%;top:13.9%;width:7.8%;height:6%;animation-delay:1.2s}
+.welcome-blink i:last-child{left:61.5%;top:13.7%;width:12%;height:6.4%;animation-delay:1.2s}
+@keyframes welcome-real-blink{
+  0%,34%,37%,71%,74%,100%{transform:scaleY(0)}
+  35%,36%,72%,73%{transform:scaleY(1)}
+}
+@media(max-width:980px){
+  .stork-welcome-wrap{left:2%;height:84%;width:44%}
+}
+@media(max-width:720px){
+  .stork-welcome-wrap{left:50%;bottom:0;height:55%;width:auto;aspect-ratio:1010/1536;transform:translateX(-50%)}
+}
+@media(max-width:390px){.stork-welcome-wrap{height:51%}}
+@media(prefers-reduced-motion:reduce){
+  .stork-welcome-wrap,.stork-welcome-head,.stork-welcome-jaw,.welcome-blink i{animation:none!important}
+}
+
+
+/* Отдельное приветственное крыло — мягкий взмах, привязанный к плечу. */
+.stork-welcome-wing{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:center bottom;
+  transform-origin:39% 39%;
+  animation:welcome-wing-idle 6.2s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes welcome-wing-idle{
+  0%,100%{transform:rotate(0deg)}
+  30%{transform:rotate(-1.6deg)}
+  60%{transform:rotate(.8deg)}
+}
+.hero-scene.has-speaking .stork-welcome-wing{
+  animation:welcome-wing-greeting 1.8s ease-in-out both!important;
+}
+@keyframes welcome-wing-greeting{
+  0%,100%{transform:rotate(0deg)}
+  24%{transform:rotate(-5deg)}
+  52%{transform:rotate(2.5deg)}
+  78%{transform:rotate(-2deg)}
+}
+@media(prefers-reduced-motion:reduce){.stork-welcome-wing{animation:none!important}}
+
+
+/* Моргание второго аиста: два века точно поверх глаз на полноразмерной иллюстрации. */
+.stork-info-wrap{position:relative}
+.info-blink{position:absolute;inset:0;pointer-events:none;z-index:3}
+.info-blink i{
+  position:absolute;display:block;border-radius:50%;
+  background:linear-gradient(180deg,#fff8f1 0%,#f2e7dd 82%,#ddc9b9 100%);
+  border-top:2px solid rgba(75,48,38,.85);
+  transform:scaleY(0);transform-origin:center;
+  animation:info-eye-blink 6.1s infinite;
+}
+.info-blink i:first-child{left:28.2%;top:16.5%;width:13%;height:4.3%;animation-delay:2.1s}
+.info-blink i:last-child{left:43.1%;top:15.8%;width:9.5%;height:4.5%;animation-delay:2.1s}
+@keyframes info-eye-blink{
+  0%,42%,45%,82%,85%,100%{transform:scaleY(0)}
+  43%,44%,83%,84%{transform:scaleY(1)}
+}
+@media(prefers-reduced-motion:reduce){.info-blink i{animation:none!important}}
+
+
+/* Mascot consistency correction: use the original, complete first-scene illustration.
+   No artificial jaw, eyelid, head or wing overlays on this character. */
+.stork-welcome-wrap{
+  position:absolute!important;left:4%!important;bottom:0!important;
+  height:92%!important;width:47%!important;
+  transform-origin:50% 85%!important;
+  animation:welcome-natural-idle 6.5s ease-in-out infinite!important;
+  will-change:transform;
+}
+.stork-welcome{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:contain!important;object-position:center bottom!important;
+  transform:none!important;animation:none!important;
+}
+.stork-welcome-base,.stork-welcome-head,.stork-welcome-wing,
+.stork-welcome-jaw,.welcome-blink{display:none!important}
+@keyframes welcome-natural-idle{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-2px)}
+}
+.hero-scene.has-speaking .stork-welcome-wrap{
+  animation:welcome-natural-speaking 2.8s ease-in-out both!important;
+}
+@keyframes welcome-natural-speaking{
+  0%,100%{transform:translateY(0)}
+  35%{transform:translateY(-3px)}
+  70%{transform:translateY(-1px)}
+}
+@media(max-width:980px){
+  .stork-welcome-wrap{left:2%!important;height:84%!important;width:44%!important}
+}
+@media(max-width:720px){
+  .stork-welcome-wrap{
+    left:50%!important;bottom:0!important;height:55%!important;width:auto!important;
+    aspect-ratio:1010/1536;transform:translateX(-50%)!important;
+    animation:welcome-natural-idle-mobile 6.5s ease-in-out infinite!important;
+  }
+}
+@keyframes welcome-natural-idle-mobile{
+  0%,100%{translate:-50% 0}
+  50%{translate:-50% -2px}
+}
+@media(max-width:390px){.stork-welcome-wrap{height:51%!important}}
+@media(prefers-reduced-motion:reduce){.stork-welcome-wrap{animation:none!important}}
+
+
+/* Полезные сервисы на телефоне — горизонтальная карусель со свайпом. */
+@media(max-width:720px){
+  .services-block .svc-tiles{
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:stretch !important;
+    gap:12px !important;
+    width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding:2px 2px 14px !important;
+    margin:0 !important;
+    scroll-snap-type:x mandatory !important;
+    scroll-padding-inline:2px !important;
+    -webkit-overflow-scrolling:touch !important;
+    overscroll-behavior-x:contain !important;
+    touch-action:pan-x pan-y !important;
+    scrollbar-width:none !important;
+  }
+  .services-block .svc-tiles::-webkit-scrollbar{
+    display:none !important;
+  }
+  .services-block .svc-tile{
+    display:flex !important;
+    flex:0 0 88% !important;
+    width:88% !important;
+    min-width:0 !important;
+    min-height:150px !important;
+    flex-direction:column !important;
+    justify-content:space-between !important;
+    scroll-snap-align:start !important;
+    box-sizing:border-box !important;
+  }
+}
+@media(max-width:390px){
+  .services-block .svc-tile{
+    flex-basis:92% !important;
+    width:92% !important;
+  }
+}
+
+
+/* Мобильный блок помощи — компактная карточка без лишней высоты. */
+@media(max-width:720px){
+  .services-block .svc-help{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:10px !important;
+    padding:14px 14px !important;
+    margin-top:14px !important;
+    border-radius:17px !important;
+  }
+  .services-block .svc-help h3{
+    font-size:17px !important;
+    line-height:1.2 !important;
+    margin:0 0 5px !important;
+  }
+  .services-block .svc-help p{
+    font-size:11px !important;
+    line-height:1.35 !important;
+    margin:0 !important;
+  }
+  .services-block .svc-actions{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:7px !important;
+  }
+  .services-block .svc-btn{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-width:0 !important;
+    min-height:38px !important;
+    padding:7px 8px !important;
+    font-size:10px !important;
+    line-height:1.2 !important;
+    text-align:center !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+  footer#footer .footer-links{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:repeat(2,auto) !important;
+    grid-auto-flow:column !important;
+    align-items:start !important;
+    gap:9px 16px !important;
+  }
+  footer#footer .footer-links a{
+    display:block !important;
+    min-width:0 !important;
+    font-size:11px !important;
+    line-height:1.3 !important;
+    overflow-wrap:anywhere !important;
+  }
+}

@@ -1,0 +1,1872 @@
+/* Возвращаем исходного аиста. Анимация применяется к оригинальному PNG,
+   без подмены персонажа, дорисованных деталей и наложений на лицо. */
+.stork-welcome-wrap{
+  left:4% !important;
+  bottom:0 !important;
+  height:92% !important;
+  width:47% !important;
+  aspect-ratio:auto !important;
+  transform-origin:50% 86% !important;
+  animation:mfc-original-stork-idle 5.6s ease-in-out infinite !important;
+  will-change:transform;
+}
+.stork-welcome{
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  object-fit:contain !important;
+  object-position:center bottom !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+@keyframes mfc-original-stork-idle{
+  0%,100%{transform:translateY(0) rotate(0)}
+  26%{transform:translateY(-5px) rotate(-.25deg)}
+  52%{transform:translateY(-1px) rotate(.18deg)}
+  78%{transform:translateY(-4px) rotate(-.12deg)}
+}
+.hero-scene.has-speaking .stork-welcome-wrap{
+  animation:mfc-original-stork-greet 1.65s ease-in-out both !important;
+}
+@keyframes mfc-original-stork-greet{
+  0%{transform:translateY(0) rotate(0)}
+  30%{transform:translateY(-7px) rotate(-.4deg)}
+  60%{transform:translateY(-1px) rotate(.22deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+.hero-scene.has-speaking .hero-bubble{
+  animation:mfc-original-bubble-response 1.15s ease-out both;
+}
+@keyframes mfc-original-bubble-response{
+  0%,100%{filter:none}
+  38%{filter:brightness(1.025)}
+}
+.about-scene.is-active .stork-info-wrap{
+  animation:mfc-info-idle 6.2s ease-in-out infinite;
+  transform-origin:50% 88%;
+}
+@keyframes mfc-info-idle{
+  0%,100%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(-5px) rotate(.25deg)}
+  68%{transform:translateY(-1px) rotate(-.2deg)}
+}
+.topics-scene.is-active .swaddle-stage{
+  animation:mfc-swaddles-idle 6.4s ease-in-out infinite;
+  transform-origin:50% 88%;
+}
+@keyframes mfc-swaddles-idle{
+  0%,100%{transform:translateY(0) rotate(0)}
+  34%{transform:translateY(-5px) rotate(-.2deg)}
+  70%{transform:translateY(-1px) rotate(.15deg)}
+}
+@media(max-width:980px){
+  .stork-welcome-wrap{left:2% !important;height:84% !important;width:44% !important}
+}
+@media(max-width:720px){
+  .stork-welcome-wrap{
+    left:50% !important;bottom:0 !important;height:55% !important;width:auto !important;
+    aspect-ratio:1010 / 1536 !important;
+    transform:translateX(-50%);
+    animation:mfc-original-stork-mobile 5.6s ease-in-out infinite !important;
+  }
+  @keyframes mfc-original-stork-mobile{
+    0%,100%{translate:-50% 0}
+    50%{translate:-50% -4px}
+  }
+}
+@media(max-width:390px){.stork-welcome-wrap{height:51% !important}}
+@media(prefers-reduced-motion:reduce){
+  .stork-welcome-wrap,.hero-scene.has-speaking .hero-bubble,
+  .about-scene.is-active .stork-info-wrap,
+  .topics-scene.is-active .swaddle-stage{
+    animation:none !important;will-change:auto;
+  }
+}
+
+
+/* Единые адаптивные размеры трёх GIF-аистов на всех устройствах. */
+.stork-welcome-wrap{
+  left:4% !important;
+  bottom:0 !important;
+  height:min(86%, 680px) !important;
+  width:auto !important;
+  aspect-ratio:500 / 740 !important;
+}
+.stork-welcome{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+.about-scene{
+  --sh:min(68vh,590px);
+  --sw:calc(var(--sh)*.637);
+}
+.stork-info-wrap{
+  height:var(--sh) !important;
+  width:var(--sw) !important;
+  flex-basis:var(--sw) !important;
+}
+.stork-info{
+  width:100% !important;
+  height:calc(100% - 18px) !important;
+  object-fit:contain !important;
+}
+.swaddle-stage{
+  width:min(400px,44vw) !important;
+  height:auto !important;
+  aspect-ratio:500 / 740 !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+.stork-swaddles{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+
+@media(max-width:980px){
+  .stork-welcome-wrap{
+    left:2% !important;
+    height:min(82%,620px) !important;
+  }
+  .about-scene{--sh:min(64vh,520px)}
+  .swaddle-stage{width:min(370px,46vw) !important}
+}
+@media(max-width:720px){
+  .stork-welcome-wrap{
+    left:50% !important;
+    bottom:0 !important;
+    height:min(48%,390px) !important;
+    width:auto !important;
+    aspect-ratio:500 / 740 !important;
+    transform:translateX(-50%) !important;
+  }
+  .about-scene{
+    --sh:min(58vh,430px);
+    --sw:min(68vw,285px);
+    --bw:calc(100vw - var(--sw)*.66 - 28px);
+  }
+  .stork-info-wrap{
+    height:auto !important;
+    width:100% !important;
+    flex:0 1 auto !important;
+  }
+  .stork-info{
+    width:min(66vw,285px) !important;
+    height:auto !important;
+    max-height:430px !important;
+    margin:0 auto !important;
+    object-fit:contain !important;
+  }
+  .swaddle-stage{
+    width:min(340px,88vw) !important;
+    max-width:100% !important;
+    margin-top:12px !important;
+  }
+}
+@media(max-width:390px){
+  .stork-welcome-wrap{height:min(46%,350px) !important}
+  .stork-info{width:min(64vw,255px) !important}
+  .swaddle-stage{width:min(310px,86vw) !important}
+}
+
+
+/* Финальная компоновка реплик: облачка ближе к клювам, без разрывов композиции. */
+
+/* Второй аист: убираем светлый ореол/свечение вокруг PNG/GIF. */
+.stork-info,
+.stork-info-wrap{
+  filter:none !important;
+  box-shadow:none !important;
+}
+.stork-info{
+  filter:none !important;
+  -webkit-filter:none !important;
+}
+
+/* Первый экран: облачко смещено к аисту и немного выше линии клюва. */
+.hero-bubble{
+  position:relative !important;
+  transform:translate(-34px,-34px) !important;
+  margin-right:clamp(18px,3vw,48px) !important;
+  max-width:540px;
+}
+.hero-bubble:after{
+  left:-10px !important;
+  bottom:34px !important;
+}
+
+/* Второй экран: текстовое облачко располагается ближе к клюву,
+   оставаясь внутри свободной зоны справа от головы. */
+.info-bubble.speech-card{
+  left:57% !important;
+  top:7% !important;
+  width:39% !important;
+  min-height:21% !important;
+  filter:none !important;
+  box-shadow:none !important;
+}
+
+/* Третий экран: облачко сразу над аистом, не теряется между заголовком и персонажем. */
+.topics-companion{
+  width:min(500px,90vw) !important;
+  margin:7px auto 0 !important;
+  justify-content:center !important;
+}
+.topics-bubble{
+  width:100% !important;
+  padding:14px 20px 15px !important;
+  border-radius:25px 25px 9px 25px !important;
+  box-shadow:0 9px 22px rgba(67,39,26,.12) !important;
+}
+.topics-bubble:after{
+  right:50% !important;
+  bottom:-10px !important;
+  transform:translateX(50%) rotate(45deg) !important;
+}
+
+@media(min-width:721px){
+  .hero-inner{
+    align-items:center !important;
+  }
+  .hero-bubble{
+    width:min(540px,46%) !important;
+  }
+  .about-scene .stork-info-wrap{
+    filter:none !important;
+  }
+  .info-bubble.speech-card{
+    left:57% !important;
+    top:7% !important;
+    width:39% !important;
+  }
+  .topics-companion{
+    margin-top:5px !important;
+    margin-bottom:0 !important;
+  }
+}
+@media(max-width:720px){
+  /* На телефоне первое облачко остаётся над аистом, но визуально почти касается клюва. */
+  .hero-inner{
+    gap:0 !important;
+  }
+  .hero-bubble{
+    width:min(100%,560px) !important;
+    max-width:560px !important;
+    margin:0 auto 5px !important;
+    padding:18px 19px 17px !important;
+    transform:none !important;
+    border-radius:24px 24px 24px 9px !important;
+  }
+  .hero-bubble:after{
+    left:28px !important;
+    bottom:-9px !important;
+    transform:rotate(225deg) !important;
+  }
+
+  /* Второй аист: карточка не должна накладываться на лицо или обрезаться. */
+  .about-scene .stork-info-wrap{
+    filter:none !important;
+    overflow:visible !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    position:relative !important;
+    left:auto !important;
+    top:auto !important;
+    width:min(92%,420px) !important;
+    min-height:0 !important;
+    margin:8px auto 0 !important;
+    padding:13px 16px 14px !important;
+    border:1.5px solid #d8a672 !important;
+    border-radius:20px 20px 20px 8px !important;
+    background:rgba(255,248,239,.97) !important;
+    box-shadow:0 8px 20px rgba(67,39,26,.10) !important;
+    text-align:left !important;
+  }
+  .about-scene .info-bubble.speech-card:before{
+    display:block !important;
+    left:26px !important;
+    top:-8px !important;
+    width:14px !important;
+    height:14px !important;
+    transform:rotate(135deg) !important;
+    background:#fff8ef !important;
+    border-left:1.5px solid #d8a672 !important;
+    border-bottom:1.5px solid #d8a672 !important;
+  }
+  .about-scene .info-bubble.speech-card .eyebrow{
+    display:block !important;
+    font-size:9px !important;
+    margin-bottom:4px !important;
+  }
+  .about-scene .info-bubble.speech-card h2{
+    font-size:clamp(15px,4.2vw,18px) !important;
+    line-height:1.15 !important;
+    margin:0 0 5px !important;
+  }
+  .about-scene .info-bubble.speech-card p{
+    font-size:13px !important;
+    line-height:1.35 !important;
+  }
+
+  .topics-companion{
+    width:min(100% - 24px,500px) !important;
+    margin:8px auto 0 !important;
+  }
+  .topics-bubble{
+    padding:13px 16px 14px !important;
+  }
+}
+@media(max-width:390px){
+  .hero-bubble{padding:16px 17px !important}
+  .about-scene .info-bubble.speech-card{width:94% !important;padding:12px 14px !important}
+  .topics-companion{width:calc(100% - 20px) !important}
+}
+
+
+/* Исправление первого экрана: корректная компоновка аиста и широкой реплики. */
+@media (min-width:721px){
+  .hero-inner{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:0 !important;
+    overflow:visible !important;
+  }
+  .stork-welcome-wrap{
+    position:absolute !important;
+    left:3% !important;
+    bottom:0 !important;
+    height:min(88%,700px) !important;
+    width:auto !important;
+    aspect-ratio:500 / 740 !important;
+    z-index:1 !important;
+  }
+  .hero-bubble{
+    position:relative !important;
+    z-index:3 !important;
+    flex:0 1 540px !important;
+    width:clamp(420px,36vw,540px) !important;
+    max-width:540px !important;
+    min-width:0 !important;
+    margin:0 clamp(22px,4vw,64px) 28px 0 !important;
+    padding:26px 34px 28px !important;
+    transform:translateY(-22px) !important;
+    border-radius:26px !important;
+    text-align:left !important;
+  }
+  .hero-bubble h1{
+    font-size:clamp(34px,2.6vw,44px) !important;
+    line-height:1.08 !important;
+    margin:8px 0 10px !important;
+  }
+  .hero-bubble .speech-text{
+    min-height:0 !important;
+    max-width:46ch !important;
+    font-size:clamp(15px,1.15vw,17px) !important;
+    line-height:1.48 !important;
+  }
+  .hero-bubble:after{
+    left:-10px !important;
+    bottom:34px !important;
+    width:20px !important;
+    height:20px !important;
+    transform:rotate(45deg) !important;
+  }
+}
+@media (min-width:721px) and (max-width:1100px){
+  .stork-welcome-wrap{
+    left:1% !important;
+    height:min(76%,590px) !important;
+  }
+  .hero-bubble{
+    width:clamp(360px,43vw,470px) !important;
+    flex-basis:470px !important;
+    margin-right:18px !important;
+    padding:22px 26px !important;
+  }
+}
+@media (max-width:720px){
+  .hero-inner{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:0 !important;
+  }
+  .hero-bubble{
+    position:relative !important;
+    z-index:3 !important;
+    display:block !important;
+    flex:0 0 auto !important;
+    width:min( calc(100% - 24px), 540px ) !important;
+    max-width:540px !important;
+    min-width:0 !important;
+    margin:8px auto 0 !important;
+    padding:17px 20px 18px !important;
+    transform:none !important;
+    border-radius:22px !important;
+  }
+  .hero-bubble h1{
+    font-size:clamp(29px,7vw,38px) !important;
+    line-height:1.06 !important;
+    margin:7px 0 8px !important;
+  }
+  .hero-bubble .speech-text{
+    min-height:0 !important;
+    font-size:14px !important;
+    line-height:1.4 !important;
+  }
+  .hero-bubble:after{
+    left:28px !important;
+    bottom:-9px !important;
+    transform:rotate(-45deg) !important;
+  }
+}
+
+
+/* Точечная корректировка по замечанию: первый и второй экраны. */
+
+/* Первый экран: аист ближе к центру, реплика — справа от клюва,
+   широкая и компактная, а не узкая вертикальная колонка. */
+@media (min-width:721px){
+  .hero-inner{
+    display:block !important;
+    position:relative !important;
+    padding:0 !important;
+  }
+  .stork-welcome-wrap{
+    position:absolute !important;
+    left:27% !important;
+    bottom:0 !important;
+    width:36% !important;
+    height:91% !important;
+    aspect-ratio:auto !important;
+    transform:none !important;
+    z-index:1 !important;
+  }
+  .stork-welcome{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+  }
+  .hero-bubble{
+    position:absolute !important;
+    left:51% !important;
+    top:13% !important;
+    right:auto !important;
+    bottom:auto !important;
+    width:min(440px,34vw) !important;
+    max-width:440px !important;
+    min-width:360px !important;
+    margin:0 !important;
+    padding:22px 28px 24px !important;
+    transform:none !important;
+    border-radius:26px !important;
+    z-index:3 !important;
+  }
+  .hero-bubble h1{
+    font-size:clamp(30px,2.4vw,40px) !important;
+    line-height:1.08 !important;
+    margin:7px 0 9px !important;
+  }
+  .hero-bubble p{
+    font-size:15px !important;
+    line-height:1.42 !important;
+  }
+  .hero-bubble:after{
+    left:-10px !important;
+    bottom:36px !important;
+    top:auto !important;
+    transform:rotate(45deg) !important;
+  }
+}
+@media (min-width:721px) and (max-width:1100px){
+  .stork-welcome-wrap{left:22% !important;width:39% !important;height:82% !important}
+  .hero-bubble{left:53% !important;top:12% !important;width:40vw !important;min-width:320px !important;padding:19px 22px !important}
+}
+@media (max-width:720px){
+  .hero-inner{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    padding:14px 12px 0 !important;
+  }
+  .hero-bubble{
+    position:relative !important;
+    inset:auto !important;
+    width:min(100%,520px) !important;
+    min-width:0 !important;
+    max-width:520px !important;
+    margin:0 auto 6px !important;
+    padding:16px 19px !important;
+    transform:none !important;
+    border-radius:22px !important;
+  }
+  .stork-welcome-wrap{
+    position:relative !important;
+    left:auto !important;
+    bottom:auto !important;
+    width:min(76vw,350px) !important;
+    height:auto !important;
+    aspect-ratio:1010 / 1536 !important;
+    margin:0 auto !important;
+    transform:none !important;
+  }
+  .stork-welcome{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important}
+  .hero-bubble:after{display:none !important}
+}
+
+/* Второй экран: чистый PNG без ореола и широкая прямоугольная карточка. */
+.about-scene .stork-info,
+.about-scene .stork-info-wrap,
+.about-scene .stork-info-wrap img{
+  filter:none !important;
+  -webkit-filter:none !important;
+  box-shadow:none !important;
+}
+@media (min-width:721px){
+  .about-scene .about-composition{
+    width:min(1120px,94%) !important;
+    justify-content:center !important;
+    align-items:flex-start !important;
+  }
+  .about-scene .stork-info-wrap{
+    margin-right:0 !important;
+    overflow:visible !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    left:calc(100% + 24px) !important;
+    top:15% !important;
+    width:clamp(340px,34vw,470px) !important;
+    min-width:340px !important;
+    min-height:0 !important;
+    padding:22px 27px 24px !important;
+    border:2px solid #d8a672 !important;
+    border-radius:25px !important;
+    background:#fff8ef !important;
+    box-shadow:0 8px 18px rgba(67,39,26,.10) !important;
+    overflow:visible !important;
+  }
+  .about-scene .info-bubble.speech-card:before{
+    left:-12px !important;
+    top:42px !important;
+    width:22px !important;
+    height:22px !important;
+    transform:rotate(45deg) !important;
+  }
+  .about-scene .info-bubble.speech-card h2{
+    font-size:clamp(21px,1.8vw,27px) !important;
+    line-height:1.15 !important;
+    margin:0 0 9px !important;
+  }
+  .about-scene .info-bubble.speech-card p{
+    font-size:15px !important;
+    line-height:1.45 !important;
+  }
+}
+@media (max-width:720px){
+  .about-scene .info-bubble.speech-card{
+    width:min(94%,440px) !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:10px auto 0 !important;
+    padding:16px 19px 17px !important;
+    border-radius:22px !important;
+    box-shadow:0 7px 16px rgba(67,39,26,.09) !important;
+  }
+}
+
+
+/* Финальная перестановка первого экрана: реплика слева, аист ближе к центру. */
+@media (min-width:721px){
+  .hero-inner{position:relative !important;display:block !important}
+  .stork-welcome-wrap{
+    left:43% !important;
+    bottom:0 !important;
+    width:35% !important;
+    height:91% !important;
+    z-index:1 !important;
+  }
+  .hero-bubble{
+    left:10% !important;
+    right:auto !important;
+    top:16% !important;
+    bottom:auto !important;
+    width:min(430px,32vw) !important;
+    min-width:330px !important;
+    max-width:430px !important;
+    margin:0 !important;
+    transform:none !important;
+    border-radius:26px !important;
+  }
+  /* Хвостик на правой стороне — направлен к клюву аиста. */
+  .hero-bubble:after{
+    left:auto !important;
+    right:-11px !important;
+    top:42px !important;
+    bottom:auto !important;
+    width:22px !important;
+    height:22px !important;
+    transform:rotate(225deg) !important;
+    border-left:0 !important;
+    border-bottom:0 !important;
+    border-right:1px solid #fff !important;
+    border-top:1px solid #fff !important;
+    border-radius:0 5px 0 0 !important;
+  }
+}
+@media (min-width:721px) and (max-width:1100px){
+  .stork-welcome-wrap{left:42% !important;width:39% !important;height:83% !important}
+  .hero-bubble{left:4% !important;top:14% !important;width:36vw !important;min-width:290px !important;padding:19px 22px !important}
+  .hero-bubble:after{right:-10px !important;top:34px !important}
+}
+
+/* На втором экране оставляем исходный фон и убираем остаточную белую кайму PNG. */
+.about-scene .stork-info{
+  background:transparent !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+}
+
+
+/* Финальная доводка хвостика первого облачка и расстояния второго. */
+@media (min-width:721px){
+  /* Первое облачко слева от аиста: хвостик выходит с правой стороны
+     и направлен к его клюву. */
+  .hero-bubble{
+    overflow:visible !important;
+  }
+  .hero-bubble:after{
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    right:-12px !important;
+    left:auto !important;
+    top:42px !important;
+    bottom:auto !important;
+    width:22px !important;
+    height:22px !important;
+    background:#fff8ef !important;
+    border:0 !important;
+    border-right:1.5px solid #d8a672 !important;
+    border-bottom:1.5px solid #d8a672 !important;
+    border-radius:0 0 5px 0 !important;
+    transform:rotate(-45deg) !important;
+    z-index:2 !important;
+  }
+
+  /* Второй экран: уменьшаем зазор между аистом и облачком. */
+  .about-scene .info-bubble.speech-card{
+    left:calc(100% + 9px) !important;
+  }
+}
+
+
+/* Финальная адаптация двух первых экранов: сокращаем расстояния на всех размерах. */
+
+/* Большие экраны: подводим аиста первого экрана почти вплотную к хвостику облачка. */
+@media (min-width:1101px){
+  .stork-welcome-wrap{
+    left:39% !important;
+    width:37% !important;
+  }
+  .hero-bubble{
+    left:10% !important;
+    width:min(430px,32vw) !important;
+  }
+  .hero-bubble:after{
+    right:-11px !important;
+    top:42px !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    left:calc(100% + 4px) !important;
+  }
+}
+
+/* Ноутбуки и небольшие окна: держим оба облачка и персонажей внутри экрана. */
+@media (min-width:721px) and (max-width:1100px){
+  .stork-welcome-wrap{
+    left:39% !important;
+    width:39% !important;
+    height:80% !important;
+  }
+  .hero-bubble{
+    left:3% !important;
+    top:13% !important;
+    width:36vw !important;
+    min-width:270px !important;
+    max-width:390px !important;
+    padding:18px 20px !important;
+  }
+  .hero-bubble:after{
+    right:-10px !important;
+    top:32px !important;
+  }
+  .about-scene .about-composition{
+    width:96% !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    left:calc(100% + 4px) !important;
+    width:clamp(280px,34vw,370px) !important;
+    min-width:280px !important;
+    padding:18px 20px !important;
+  }
+}
+
+/* Телефоны: облачко почти касается аиста, но не закрывает его лицо. */
+@media (max-width:720px){
+  .hero-scene{
+    min-height:740px !important;
+    height:740px !important;
+    max-height:none !important;
+    overflow:hidden !important;
+  }
+  .hero-inner{
+    height:100% !important;
+    min-height:0 !important;
+    padding:14px 12px 0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+  }
+  .hero-bubble{
+    width:min(100%,520px) !important;
+    margin:0 auto -12px !important;
+    padding:15px 18px 16px !important;
+    border-radius:21px !important;
+    position:relative !important;
+    z-index:3 !important;
+  }
+  .hero-bubble h1{
+    font-size:clamp(27px,7vw,35px) !important;
+    margin:5px 0 7px !important;
+  }
+  .hero-bubble p{
+    font-size:13px !important;
+    line-height:1.35 !important;
+  }
+  .hero-bubble:after{
+    display:block !important;
+    content:"" !important;
+    position:absolute !important;
+    right:34px !important;
+    left:auto !important;
+    top:auto !important;
+    bottom:-8px !important;
+    width:16px !important;
+    height:16px !important;
+    background:#fff8ef !important;
+    border:0 !important;
+    border-right:1.5px solid #d8a672 !important;
+    border-bottom:1.5px solid #d8a672 !important;
+    transform:rotate(45deg) !important;
+  }
+  .stork-welcome-wrap{
+    position:relative !important;
+    left:auto !important;
+    bottom:auto !important;
+    width:min(76vw,350px) !important;
+    height:auto !important;
+    aspect-ratio:1010 / 1536 !important;
+    margin:0 auto !important;
+    transform:none !important;
+    z-index:1 !important;
+  }
+  .stork-welcome{
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+  }
+
+  /* Второй экран: карточка чуть заходит под нижнюю часть изображения,
+     сохраняя воздух вокруг головы и клюва. */
+  .about-scene{
+    padding:20px 12px 42px !important;
+  }
+  .about-scene .stork-info{
+    width:min(68vw,285px) !important;
+    max-height:390px !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    width:min(94%,440px) !important;
+    margin:-8px auto 0 !important;
+    padding:14px 17px 15px !important;
+    position:relative !important;
+    z-index:2 !important;
+  }
+}
+@media (max-width:390px){
+  .hero-scene{height:700px !important;min-height:700px !important}
+  .hero-bubble{margin-bottom:-8px !important;padding:13px 15px !important}
+  .stork-welcome-wrap{width:min(78vw,315px) !important}
+  .about-scene .stork-info{width:min(66vw,250px) !important}
+  .about-scene .info-bubble.speech-card{margin-top:-6px !important;padding:13px 15px !important}
+}
+
+
+/* МОБИЛЬНАЯ ПЕРЕКОМПОНОВКА — три главных экрана и шапка.
+   Эти правила намеренно идут последними, чтобы отменить старые конфликтующие размеры. */
+@media (max-width:720px){
+  html,body{
+    width:100% !important;
+    max-width:100% !important;
+    overflow-x:hidden !important;
+  }
+  .site-header{
+    position:sticky !important;
+    top:0 !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:78px !important;
+    box-sizing:border-box !important;
+    display:grid !important;
+    grid-template-columns:78px minmax(0,1fr) !important;
+    align-items:center !important;
+    gap:8px !important;
+    padding:8px 10px !important;
+  }
+  .site-header .brand{
+    min-width:0 !important;
+    width:78px !important;
+    justify-content:flex-start !important;
+  }
+  .site-header .brand img{
+    width:76px !important;
+    max-width:76px !important;
+    height:auto !important;
+    max-height:48px !important;
+    object-fit:contain !important;
+  }
+  .header-actions{
+    min-width:0 !important;
+    width:100% !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:5px !important;
+    align-items:stretch !important;
+  }
+  .header-action{
+    min-width:0 !important;
+    min-height:32px !important;
+    padding:5px 6px !important;
+    border-radius:14px !important;
+    white-space:normal !important;
+    text-align:center !important;
+    font-size:10px !important;
+    line-height:1.12 !important;
+    box-shadow:0 3px 8px rgba(80,48,31,.06) !important;
+  }
+  .header-action-primary{
+    grid-column:1 / -1 !important;
+    min-height:34px !important;
+  }
+
+  /* Экран 1: карточка сверху, весь аист ниже — без обрезания головы и лап. */
+  .hero-scene{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:hidden !important;
+    padding:0 0 34px !important;
+  }
+  .hero-landscape{
+    background-position:center center !important;
+    background-size:cover !important;
+  }
+  .hero-inner{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:0 !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 auto !important;
+    padding:18px 12px 0 !important;
+    box-sizing:border-box !important;
+  }
+  .hero-bubble{
+    order:1 !important;
+    position:relative !important;
+    inset:auto !important;
+    display:block !important;
+    flex:none !important;
+    width:100% !important;
+    max-width:520px !important;
+    min-width:0 !important;
+    margin:0 auto -4px !important;
+    padding:16px 18px 17px !important;
+    box-sizing:border-box !important;
+    border:1.5px solid #d8a672 !important;
+    border-radius:22px !important;
+    background:rgba(255,248,239,.98) !important;
+    text-align:left !important;
+    transform:none !important;
+    z-index:3 !important;
+  }
+  .hero-bubble .eyebrow{
+    font-size:9px !important;
+    letter-spacing:.08em !important;
+  }
+  .hero-bubble h1{
+    font-size:clamp(27px,8vw,36px) !important;
+    line-height:1.05 !important;
+    margin:6px 0 8px !important;
+  }
+  .hero-bubble p{
+    font-size:13px !important;
+    line-height:1.38 !important;
+    min-height:0 !important;
+  }
+  .hero-bubble .scroll-link{
+    min-height:36px !important;
+    margin-top:12px !important;
+    padding:8px 14px !important;
+    font-size:12px !important;
+  }
+  .hero-bubble:after{
+    display:block !important;
+    content:"" !important;
+    position:absolute !important;
+    right:34px !important;
+    left:auto !important;
+    top:auto !important;
+    bottom:-9px !important;
+    width:17px !important;
+    height:17px !important;
+    background:#fff8ef !important;
+    border:0 !important;
+    border-right:1.5px solid #d8a672 !important;
+    border-bottom:1.5px solid #d8a672 !important;
+    transform:rotate(45deg) !important;
+    z-index:2 !important;
+  }
+  .stork-welcome-wrap{
+    order:2 !important;
+    position:relative !important;
+    inset:auto !important;
+    display:block !important;
+    flex:none !important;
+    width:min(72vw,290px) !important;
+    max-width:290px !important;
+    height:auto !important;
+    aspect-ratio:1010 / 1536 !important;
+    margin:0 auto !important;
+    transform:none !important;
+    z-index:1 !important;
+  }
+  .stork-welcome{
+    position:absolute !important;
+    inset:0 !important;
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+    transform:none !important;
+  }
+  .hero-scene .round-down{
+    bottom:8px !important;
+  }
+
+  /* Экран 2: сначала полный аист, затем компактная карточка под ним. */
+  .about-scene{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    padding:28px 14px 54px !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+    background-position:center center !important;
+  }
+  .about-scene .about-composition{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    width:100% !important;
+    max-width:520px !important;
+    margin:0 auto !important;
+  }
+  .about-scene .stork-info-wrap{
+    position:relative !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    flex:none !important;
+    width:100% !important;
+    height:auto !important;
+    margin:0 !important;
+    overflow:visible !important;
+    filter:none !important;
+    box-shadow:none !important;
+  }
+  .about-scene .stork-info{
+    position:relative !important;
+    display:block !important;
+    width:min(66vw,250px) !important;
+    max-width:250px !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 auto !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+    filter:none !important;
+    -webkit-filter:none !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    position:relative !important;
+    inset:auto !important;
+    display:block !important;
+    width:100% !important;
+    max-width:460px !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:8px auto 0 !important;
+    padding:16px 18px 17px !important;
+    box-sizing:border-box !important;
+    border:1.5px solid #d8a672 !important;
+    border-radius:21px !important;
+    background:#fff8ef !important;
+    box-shadow:0 7px 16px rgba(67,39,26,.09) !important;
+    text-align:left !important;
+    opacity:1 !important;
+    transform:none !important;
+    overflow:visible !important;
+  }
+  .about-scene .info-bubble.speech-card:before{
+    display:block !important;
+    content:"" !important;
+    position:absolute !important;
+    left:32px !important;
+    top:-8px !important;
+    width:14px !important;
+    height:14px !important;
+    background:#fff8ef !important;
+    border-left:1.5px solid #d8a672 !important;
+    border-top:1.5px solid #d8a672 !important;
+    transform:rotate(45deg) !important;
+  }
+  .about-scene .info-bubble .eyebrow{
+    display:block !important;
+    font-size:9px !important;
+    margin:0 0 5px !important;
+  }
+  .about-scene .info-bubble h2{
+    font-size:clamp(19px,5.5vw,24px) !important;
+    line-height:1.14 !important;
+    margin:0 0 7px !important;
+  }
+  .about-scene .info-bubble p{
+    font-size:13px !important;
+    line-height:1.42 !important;
+  }
+
+  /* Экран 3: заголовок, подсказка, аист с пелёнками и отдельные ссылки. */
+  .topics-scene{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    width:100% !important;
+    min-height:0 !important;
+    height:auto !important;
+    padding:28px 12px 38px !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+  }
+  .topics-heading{
+    width:100% !important;
+    max-width:520px !important;
+    margin:0 auto 8px !important;
+    padding:0 4px !important;
+    box-sizing:border-box !important;
+  }
+  .topics-heading h2{
+    font-size:clamp(25px,7vw,32px) !important;
+    line-height:1.1 !important;
+    margin:6px 0 !important;
+  }
+  .topics-heading p{
+    font-size:13px !important;
+    line-height:1.35 !important;
+  }
+  .topics-companion{
+    width:100% !important;
+    max-width:500px !important;
+    margin:8px auto 0 !important;
+    justify-content:center !important;
+    pointer-events:auto !important;
+  }
+  .topics-bubble{
+    width:100% !important;
+    padding:13px 16px 14px !important;
+    border-radius:20px !important;
+  }
+  .topics-bubble h3{
+    font-size:18px !important;
+    margin:3px 0 4px !important;
+  }
+  .topics-bubble p{
+    min-height:0 !important;
+    font-size:12px !important;
+    line-height:1.38 !important;
+  }
+  .swaddle-stage{
+    width:min(88vw,360px) !important;
+    max-width:360px !important;
+    height:auto !important;
+    aspect-ratio:1024 / 1536 !important;
+    margin:10px auto 0 !important;
+    flex:none !important;
+  }
+  .stork-swaddles{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    filter:none !important;
+  }
+  .swaddle-hit{
+    border-radius:12px !important;
+  }
+  .mobile-swaddles{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:520px !important;
+    margin:16px auto 0 !important;
+  }
+  .mobile-swaddles a{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    min-height:48px !important;
+    padding:9px 11px !important;
+    box-sizing:border-box !important;
+    border:1px solid #dfc5ae !important;
+    border-radius:14px !important;
+    background:rgba(255,248,239,.96) !important;
+    color:#6f3928 !important;
+    text-decoration:none !important;
+    font-size:11px !important;
+    font-weight:850 !important;
+    line-height:1.25 !important;
+    box-shadow:0 4px 10px rgba(67,39,26,.06) !important;
+  }
+  .mobile-swaddles a:active{
+    background:#f4e3d3 !important;
+  }
+
+  footer{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:10px !important;
+    padding:20px 16px !important;
+  }
+  footer p{font-size:11px !important}
+  footer a:last-child{white-space:normal !important}
+}
+
+/* Узкие телефоны 320–360 px: сохраняем читабельность и не ужимаем шапку. */
+@media (max-width:360px){
+  .site-header{
+    grid-template-columns:66px minmax(0,1fr) !important;
+    gap:6px !important;
+    padding:7px 8px !important;
+  }
+  .site-header .brand,
+  .site-header .brand img{
+    width:66px !important;
+    max-width:66px !important;
+  }
+  .header-actions{gap:4px !important}
+  .header-action{
+    min-height:30px !important;
+    padding:4px 4px !important;
+    font-size:9px !important;
+    border-radius:11px !important;
+  }
+  .hero-inner{padding:14px 10px 0 !important}
+  .hero-bubble{padding:14px 15px !important}
+  .hero-bubble h1{font-size:27px !important}
+  .stork-welcome-wrap{width:min(76vw,260px) !important}
+  .about-scene{padding-inline:11px !important}
+  .about-scene .stork-info{width:min(68vw,225px) !important}
+  .topics-scene{padding-inline:10px !important}
+  .mobile-swaddles{gap:6px !important}
+  .mobile-swaddles a{font-size:10px !important;padding:8px !important;min-height:46px !important}
+}
+
+/* Небольшие планшеты: не даём шапке и двум персонажам конкурировать за ширину. */
+@media (min-width:721px) and (max-width:900px){
+  .site-header{padding-inline:16px !important;gap:12px !important}
+  .brand{min-width:125px !important}
+  .brand img{max-width:150px !important}
+  .header-actions{gap:6px !important}
+  .header-action{padding-inline:10px !important;font-size:11px !important}
+  .hero-bubble{max-width:360px !important;min-width:270px !important}
+}
+
+
+/* Точная финальная правка: фиксируем приветственного аиста и совмещаем
+   все восемь кликабельных областей с тканевыми пелёнками. */
+
+/* Первый экран: не используем плавающие анимации, которые сдвигают аиста
+   и создают впечатление прыжков влево-вправо. */
+.stork-welcome-wrap,
+.hero-scene.is-active .stork-welcome-wrap,
+.hero-scene.has-speaking .stork-welcome-wrap{
+  animation:none !important;
+  transform:none !important;
+  translate:0 0 !important;
+  rotate:0deg !important;
+  will-change:auto !important;
+}
+.stork-welcome{
+  animation:none !important;
+  transform:none !important;
+  translate:0 0 !important;
+  rotate:0deg !important;
+}
+
+/* Треугольник первого облачка: аккуратный хвостик из нижнего края,
+   направленный вниз к аисту, а не отдельный ромб сбоку. */
+@media (max-width:720px){
+  .hero-bubble{
+    overflow:visible !important;
+  }
+  .hero-bubble:after{
+    display:block !important;
+    content:"" !important;
+    position:absolute !important;
+    left:auto !important;
+    right:27% !important;
+    top:auto !important;
+    bottom:-8px !important;
+    width:15px !important;
+    height:15px !important;
+    background:#fff8ef !important;
+    border:0 !important;
+    border-right:1.5px solid #d8a672 !important;
+    border-bottom:1.5px solid #d8a672 !important;
+    border-radius:0 0 3px 0 !important;
+    transform:rotate(45deg) !important;
+    z-index:4 !important;
+  }
+  .stork-welcome-wrap{
+    animation:none !important;
+    transform:none !important;
+    translate:0 0 !important;
+    rotate:0deg !important;
+    left:auto !important;
+    right:auto !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+}
+
+/* Третий экран: GIF приведён к тому же соотношению сторон 2:3,
+   что и исходная схема координат пелёнок. Картинка и hit-зоны теперь
+   используют одну и ту же геометрию без внутренних полей object-fit. */
+.topics-scene .swaddle-stage{
+  position:relative !important;
+  width:min(520px,90vw) !important;
+  height:auto !important;
+  aspect-ratio:2 / 3 !important;
+  overflow:visible !important;
+}
+.topics-scene .swaddle-stage > .stork-swaddles{
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:fill !important;
+  object-position:center center !important;
+}
+.topics-scene .swaddle-hit{
+  position:absolute !important;
+  display:block !important;
+  z-index:5 !important;
+  box-sizing:border-box !important;
+  transform:none !important;
+}
+
+/* Координаты точно соответствуют восьми пелёнкам на исходной иллюстрации 1024×1536. */
+.topics-scene .hit-1{left:9.5% !important;top:31.2% !important;width:35.5% !important;height:9.2% !important}
+.topics-scene .hit-2{left:8.5% !important;top:40.2% !important;width:36.5% !important;height:8.5% !important}
+.topics-scene .hit-3{left:8.5% !important;top:48.6% !important;width:36.5% !important;height:7.8% !important}
+.topics-scene .hit-4{left:8% !important;top:56.6% !important;width:37.5% !important;height:9.2% !important}
+.topics-scene .hit-5{left:55.5% !important;top:31.2% !important;width:36% !important;height:9.2% !important}
+.topics-scene .hit-6{left:55.5% !important;top:40.2% !important;width:36.5% !important;height:8.5% !important}
+.topics-scene .hit-7{left:55.5% !important;top:48.6% !important;width:36.5% !important;height:7.8% !important}
+.topics-scene .hit-8{left:55.5% !important;top:56.6% !important;width:36.5% !important;height:9.2% !important}
+
+@media (max-width:720px){
+  .topics-scene .swaddle-stage{
+    width:min(88vw,360px) !important;
+    max-width:360px !important;
+    aspect-ratio:2 / 3 !important;
+    margin:10px auto 0 !important;
+  }
+  .topics-scene .swaddle-hit{
+    border-radius:9px !important;
+  }
+}
+@media (max-width:360px){
+  .topics-scene .swaddle-stage{
+    width:min(88vw,300px) !important;
+  }
+}
+
+
+/* Все три сцены временно используют классические статичные изображения. */
+.stork-welcome-wrap,
+.stork-info-wrap,
+.swaddle-stage,
+.stork-welcome,
+.stork-info,
+.stork-swaddles,
+.hero-scene.is-active .stork-welcome-wrap,
+.hero-scene.has-speaking .stork-welcome-wrap,
+.about-scene.is-active .stork-info-wrap,
+.topics-scene.is-active .swaddle-stage,
+.topics-scene.has-speaking .swaddle-stage{
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  translate:0 0 !important;
+  rotate:0deg !important;
+  will-change:auto !important;
+}
+
+/* Третий экран: контейнер и картинка используют один холст 1024×1536.
+   Кнопки привязаны к этому же холсту, а не к прежнему размеру GIF. */
+.topics-scene .swaddle-stage{
+  position:relative !important;
+  display:block !important;
+  width:min(520px,90vw) !important;
+  height:auto !important;
+  aspect-ratio:1024 / 1536 !important;
+  margin:12px auto 0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+  line-height:0 !important;
+  box-sizing:border-box !important;
+}
+.topics-scene .swaddle-stage > .stork-swaddles{
+  position:absolute !important;
+  display:block !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  object-fit:fill !important;
+  object-position:0 0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  z-index:1 !important;
+}
+.topics-scene .swaddle-stage > .swaddle-hit{
+  position:absolute !important;
+  z-index:10 !important;
+  display:block !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:14px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:none !important;
+  pointer-events:auto !important;
+  box-sizing:border-box !important;
+  line-height:normal !important;
+}
+.topics-scene .swaddle-stage > .swaddle-hit:focus-visible{
+  outline:3px solid #a84228 !important;
+  outline-offset:2px !important;
+  background:rgba(255,255,255,.13) !important;
+}
+
+/* Центры зон выставлены по центрам восьми пелёнок в исходном PNG:
+   слева сверху вниз 1–4, справа сверху вниз 5–8. */
+.topics-scene .swaddle-stage > .hit-1{left:7.5% !important;top:29.5% !important;width:40% !important;height:11.2% !important}
+.topics-scene .swaddle-stage > .hit-2{left:7.0% !important;top:39.9% !important;width:40.5% !important;height:9.6% !important}
+.topics-scene .swaddle-stage > .hit-3{left:7.0% !important;top:49.1% !important;width:40.5% !important;height:9.2% !important}
+.topics-scene .swaddle-stage > .hit-4{left:6.5% !important;top:58.0% !important;width:41.5% !important;height:11.8% !important}
+.topics-scene .swaddle-stage > .hit-5{left:53.0% !important;top:29.5% !important;width:40.0% !important;height:11.2% !important}
+.topics-scene .swaddle-stage > .hit-6{left:53.0% !important;top:39.9% !important;width:40.5% !important;height:9.6% !important}
+.topics-scene .swaddle-stage > .hit-7{left:53.0% !important;top:49.1% !important;width:40.5% !important;height:9.2% !important}
+.topics-scene .swaddle-stage > .hit-8{left:53.0% !important;top:58.0% !important;width:40.5% !important;height:11.8% !important}
+
+@media (max-width:720px){
+  .topics-scene .swaddle-stage{
+    width:min(88vw,360px) !important;
+    max-width:360px !important;
+    aspect-ratio:1024 / 1536 !important;
+    margin:10px auto 0 !important;
+  }
+  .topics-scene .swaddle-stage > .swaddle-hit{border-radius:10px !important}
+}
+@media (max-width:360px){
+  .topics-scene .swaddle-stage{width:min(88vw,300px) !important}
+}
+
+
+/* Мобильная шапка главной: все три действия компактно в один ряд. */
+@media (max-width:720px){
+  .site-header{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:6px !important;
+    min-height:62px !important;
+    height:auto !important;
+    padding:7px 8px !important;
+  }
+  .site-header .brand{
+    flex:0 0 57px !important;
+    width:57px !important;
+    min-width:57px !important;
+  }
+  .site-header .brand img{
+    width:57px !important;
+    max-width:57px !important;
+    max-height:40px !important;
+    height:auto !important;
+  }
+  .site-header .header-actions{
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    width:auto !important;
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    justify-content:flex-end !important;
+    align-items:center !important;
+    gap:4px !important;
+  }
+  .site-header .header-action,
+  .site-header .header-action-primary{
+    flex:1 1 0 !important;
+    min-width:0 !important;
+    min-height:34px !important;
+    max-width:none !important;
+    grid-column:auto !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:4px 3px !important;
+    border-radius:11px !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    text-align:center !important;
+    font-size:9px !important;
+    line-height:1.05 !important;
+  }
+  .site-header .header-action-primary{
+    min-height:34px !important;
+  }
+}
+@media (max-width:360px){
+  .site-header{gap:4px !important;padding-inline:6px !important}
+  .site-header .brand,.site-header .brand img{
+    flex-basis:52px !important;width:52px !important;min-width:52px !important;max-width:52px !important;
+  }
+  .site-header .header-actions{gap:3px !important}
+  .site-header .header-action,.site-header .header-action-primary{
+    min-height:32px !important;padding:3px 2px !important;font-size:8px !important;border-radius:9px !important;
+  }
+}
+/* Дополнительный список под аистом удалён: разделы доступны только на самих пелёнках. */
+.mobile-swaddles{display:none !important}
+
+
+/* Мобильный второй экран: аист стоит слева от реплики — рядом с её указателем.
+   Композиция остаётся внутри ширины экрана и не создаёт горизонтальную прокрутку. */
+@media(max-width:720px){
+  .about-scene .about-composition{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:0 !important;
+    width:100% !important;
+    max-width:540px !important;
+    margin:0 auto !important;
+  }
+  .about-scene .stork-info-wrap{
+    flex:0 0 34% !important;
+    width:34% !important;
+    max-width:150px !important;
+    min-width:0 !important;
+    margin:0 !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .about-scene .stork-info{
+    width:100% !important;
+    max-width:150px !important;
+    height:auto !important;
+    margin:0 !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    flex:1 1 0 !important;
+    width:auto !important;
+    max-width:none !important;
+    min-width:0 !important;
+    margin:0 0 0 8px !important;
+    padding:13px 12px 14px !important;
+    border-radius:19px !important;
+  }
+  .about-scene .info-bubble.speech-card:before{
+    left:-8px !important;
+    top:50% !important;
+    margin-top:-7px !important;
+    width:13px !important;
+    height:13px !important;
+    border-left:1.5px solid #d8a672 !important;
+    border-bottom:0 !important;
+    border-top:0 !important;
+    border-right:0 !important;
+    transform:rotate(45deg) !important;
+    box-shadow:-1px 1px 0 #d8a672 !important;
+  }
+  .about-scene .info-bubble .eyebrow{font-size:8px !important}
+  .about-scene .info-bubble h2{
+    font-size:clamp(16px,4.7vw,21px) !important;
+    line-height:1.12 !important;
+  }
+  .about-scene .info-bubble p{
+    font-size:11px !important;
+    line-height:1.35 !important;
+  }
+}
+@media(max-width:360px){
+  .about-scene{padding-inline:9px !important}
+  .about-scene .about-composition{gap:0 !important}
+  .about-scene .stork-info-wrap{flex-basis:32% !important;width:32% !important}
+  .about-scene .info-bubble.speech-card{margin-left:6px !important;padding:11px 10px 12px !important}
+  .about-scene .info-bubble h2{font-size:16px !important}
+  .about-scene .info-bubble p{font-size:10px !important}
+}
+
+
+/* Финальная правка второго экрана на телефонах:
+   не сжимаем текст рядом с аистом — возвращаем широкое облачко,
+   а аиста ставим над ним ближе к левому указателю. */
+@media(max-width:720px){
+  .about-scene .about-composition{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:0 !important;
+    width:100% !important;
+    max-width:520px !important;
+    margin:0 auto !important;
+  }
+  .about-scene .stork-info-wrap{
+    display:flex !important;
+    flex:0 0 auto !important;
+    flex-direction:row !important;
+    align-items:flex-end !important;
+    justify-content:flex-start !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    height:auto !important;
+    margin:0 auto -2px !important;
+  }
+  .about-scene .stork-info{
+    display:block !important;
+    width:min(48vw,205px) !important;
+    max-width:205px !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 0 0 2% !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    display:block !important;
+    position:relative !important;
+    inset:auto !important;
+    flex:0 0 auto !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    margin:0 auto !important;
+    padding:16px 18px 17px !important;
+    box-sizing:border-box !important;
+    border:1.5px solid #d8a672 !important;
+    border-radius:21px !important;
+    background:#fff8ef !important;
+    box-shadow:0 7px 16px rgba(67,39,26,.09) !important;
+    text-align:left !important;
+    overflow:visible !important;
+  }
+  .about-scene .info-bubble.speech-card:before{
+    display:block !important;
+    content:"" !important;
+    position:absolute !important;
+    left:34px !important;
+    top:-8px !important;
+    width:14px !important;
+    height:14px !important;
+    background:#fff8ef !important;
+    border-left:1.5px solid #d8a672 !important;
+    border-top:1.5px solid #d8a672 !important;
+    border-right:0 !important;
+    border-bottom:0 !important;
+    transform:rotate(45deg) !important;
+    box-shadow:none !important;
+  }
+  .about-scene .info-bubble .eyebrow{
+    display:block !important;
+    font-size:9px !important;
+    line-height:1.3 !important;
+    margin:0 0 6px !important;
+    letter-spacing:.08em !important;
+  }
+  .about-scene .info-bubble h2{
+    display:block !important;
+    font-size:clamp(20px,5.8vw,25px) !important;
+    line-height:1.18 !important;
+    margin:0 0 8px !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+  }
+  .about-scene .info-bubble p{
+    display:block !important;
+    font-size:14px !important;
+    line-height:1.45 !important;
+    margin:0 !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+  }
+}
+@media(max-width:360px){
+  .about-scene .stork-info{width:min(46vw,175px) !important}
+  .about-scene .info-bubble.speech-card{padding:14px 15px 15px !important}
+  .about-scene .info-bubble h2{font-size:20px !important}
+  .about-scene .info-bubble p{font-size:13px !important}
+}
+
+
+/* Второй экран на телефоне: аист сверху, широкое облачко строго под ним. */
+@media(max-width:720px){
+  .about-scene{
+    overflow:hidden !important;
+    padding:22px 14px 54px !important;
+  }
+  .about-scene .about-composition{
+    display:block !important;
+    width:100% !important;
+    max-width:520px !important;
+    margin:0 auto !important;
+  }
+  .about-scene .stork-info-wrap{
+    display:flex !important;
+    flex-direction:column !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    position:relative !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    height:auto !important;
+    margin:0 auto !important;
+    gap:0 !important;
+    overflow:visible !important;
+  }
+  .about-scene .stork-info{
+    display:block !important;
+    position:relative !important;
+    flex:none !important;
+    width:min(68vw,250px) !important;
+    max-width:250px !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 auto 8px !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+  }
+  .about-scene .info-bubble.speech-card{
+    display:block !important;
+    position:relative !important;
+    inset:auto !important;
+    flex:none !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 auto !important;
+    padding:16px 18px 17px !important;
+    box-sizing:border-box !important;
+    border:1.5px solid #d8a672 !important;
+    border-radius:21px !important;
+    background:#fff8ef !important;
+    box-shadow:0 7px 16px rgba(67,39,26,.09) !important;
+    text-align:left !important;
+    overflow:visible !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+  /* Один аккуратный треугольник на верхней кромке облачка,
+     направлен вверх к клюву аиста. */
+  .about-scene .info-bubble.speech-card:before{
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    left:62% !important;
+    top:-9px !important;
+    width:16px !important;
+    height:16px !important;
+    background:#fff8ef !important;
+    border-left:1.5px solid #d8a672 !important;
+    border-top:1.5px solid #d8a672 !important;
+    border-right:0 !important;
+    border-bottom:0 !important;
+    border-radius:2px 0 0 0 !important;
+    transform:rotate(45deg) !important;
+    box-shadow:none !important;
+    z-index:2 !important;
+  }
+  .about-scene .info-bubble.speech-card:after{
+    display:none !important;
+  }
+  .about-scene .info-bubble .eyebrow{
+    display:block !important;
+    margin:0 0 6px !important;
+    font-size:9px !important;
+    line-height:1.3 !important;
+  }
+  .about-scene .info-bubble h2{
+    display:block !important;
+    margin:0 0 8px !important;
+    font-size:clamp(21px,6vw,26px) !important;
+    line-height:1.16 !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+  }
+  .about-scene .info-bubble p{
+    display:block !important;
+    margin:0 !important;
+    font-size:14px !important;
+    line-height:1.45 !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+  }
+}
+@media(max-width:360px){
+  .about-scene{padding-left:11px !important;padding-right:11px !important}
+  .about-scene .stork-info{width:min(66vw,220px) !important}
+  .about-scene .info-bubble.speech-card{padding:14px 15px 15px !important}
+  .about-scene .info-bubble h2{font-size:21px !important}
+  .about-scene .info-bubble p{font-size:13px !important}
+}
+
+
+/* Хвостик второго облачка — точно в стиле остальных речевых пузырей сайта. */
+@media(max-width:720px){
+  .about-scene .info-bubble.speech-card:before{
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    left:50% !important;
+    top:-11px !important;
+    width:22px !important;
+    height:22px !important;
+    background:#fff8ef !important;
+    border-left:2px solid #d8a672 !important;
+    border-bottom:2px solid #d8a672 !important;
+    border-top:0 !important;
+    border-right:0 !important;
+    border-radius:0 0 0 5px !important;
+    transform:translateX(-50%) rotate(135deg) !important;
+    box-shadow:none !important;
+    z-index:2 !important;
+  }
+}
+
+
+/* Второй пузырь: хвостик повторяет геометрию третьего .topics-bubble,
+   только перевёрнут вверх, чтобы указывать на аиста сверху. */
+@media(max-width:720px){
+  .about-scene .info-bubble.speech-card:before{
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    left:50% !important;
+    right:auto !important;
+    top:-11px !important;
+    bottom:auto !important;
+    width:20px !important;
+    height:20px !important;
+    background:#fff8ef !important;
+    border:0 !important;
+    border-right:2px solid #d8a672 !important;
+    border-bottom:2px solid #d8a672 !important;
+    border-radius:0 !important;
+    transform:translateX(-50%) rotate(225deg) !important;
+    box-shadow:none !important;
+    z-index:2 !important;
+  }
+  .about-scene .info-bubble.speech-card:after{
+    display:none !important;
+    content:none !important;
+  }
+}
+
+
+/* Финально: используем тот же самый псевдоэлемент и те же размеры,
+   заливку и две стороны рамки, что у хвостика .topics-bubble третьего скролла.
+   Меняется только положение и разворот вверх. */
+@media(max-width:720px){
+  .about-scene .info-bubble.speech-card:before{
+    content:none !important;
+    display:none !important;
+  }
+  .about-scene .info-bubble.speech-card:after{
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    left:50% !important;
+    right:auto !important;
+    top:-11px !important;
+    bottom:auto !important;
+    width:20px !important;
+    height:20px !important;
+    background:#fff8ef !important;
+    border:0 !important;
+    border-right:2px solid #d8a672 !important;
+    border-bottom:2px solid #d8a672 !important;
+    border-radius:0 !important;
+    transform:translateX(-50%) rotate(225deg) !important;
+    box-shadow:none !important;
+    z-index:2 !important;
+  }
+}

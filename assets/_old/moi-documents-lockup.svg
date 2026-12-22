@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 408" role="img" aria-labelledby="title desc">
+<title id="title">Мои Документы — государственные и муниципальные услуги</title>
+<desc id="desc">Фирменный знак и логотип Мои Документы в коричневом, бежевом и красно-оранжевом цветах.</desc>
+<g fill="#4a2118">
+<text x="0" y="170" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-5">МОИ</text>
+<text x="0" y="285" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="400" letter-spacing="-6">документы</text>
+</g>
+<g fill="#e84b32">
+<text x="350" y="355" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="400" letter-spacing="1">государственные</text>
+<text x="175" y="405" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="400" letter-spacing="1">и муниципальные услуги</text>
+</g>
+<g transform="translate(790 0)">
+<path fill="#4a2118" d="M0 0h104v104H0z"/>
+<path fill="#c79b6a" d="M0 104h104v205C37 277 0 239 0 180z"/>
+<path fill="#ed4b32" d="M104 0h106v178c0 49-27 85-106 131V104h43V44h-43z"/>
+<path fill="#fff" d="M104 104h43v74c0 18-8 29-24 39l-19 12z"/>
+</g>
+</svg>
